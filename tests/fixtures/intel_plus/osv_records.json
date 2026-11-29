@@ -1,0 +1,14 @@
+[
+  {"schema_version": "1.6.0", "id": "PYSEC-2099-11", "modified": "2099-01-14T00:00:00Z",
+   "published": "2099-01-09T00:00:00Z", "aliases": ["CVE-2099-1001", "GHSA-aaaa-bbbb-0001"],
+   "summary": "examplelib template RCE",
+   "affected": [{"package": {"ecosystem": "PyPI", "name": "examplelib"},
+                 "ranges": [{"type": "ECOSYSTEM", "events": [{"introduced": "0"}, {"fixed": "2.4.1"}]}]}],
+   "severity": [{"type": "CVSS_V3", "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"}]},
+  {"schema_version": "1.6.0", "id": "MAL-2099-77", "modified": "2099-01-15T00:00:00Z",
+   "published": "2099-01-15T00:00:00Z", "summary": "Malicious code in requestz (PyPI)",
+   "details": "The package exfiltrates environment variables on install.",
+   "affected": [{"package": {"ecosystem": "PyPI", "name": "requestz"},
+                 "ranges": [{"type": "SEMVER", "events": [{"introduced": "0"}]}]}],
+   "database_specific": {"malicious-packages-origins": [{"source": "ossf-package-analysis"}]}}
+]

@@ -1,0 +1,16 @@
+{"Controls": [
+ {"id": "1", "version": "cis-1.8", "detected_version": "1.27", "text": "Control Plane Security Configuration", "node_type": "master",
+  "tests": [{"section": "1.2", "type": "", "pass": 1, "fail": 1, "warn": 1, "info": 0, "desc": "API Server",
+   "results": [
+    {"test_number": "1.2.1", "test_desc": "Ensure that the --anonymous-auth argument is set to false", "audit": "ps -ef | grep kube-apiserver",
+     "type": "manual", "remediation": "Edit the API server pod specification and set --anonymous-auth=false", "status": "WARN", "scored": false},
+    {"test_number": "1.2.6", "test_desc": "Ensure that the --authorization-mode argument is not set to AlwaysAllow", "audit": "ps -ef | grep kube-apiserver",
+     "remediation": "Set --authorization-mode to a value other than AlwaysAllow", "status": "FAIL", "scored": true,
+     "expected_result": "'--authorization-mode' does not have 'AlwaysAllow'", "actual_value": "--authorization-mode=AlwaysAllow"},
+    {"test_number": "1.2.7", "test_desc": "Ensure that the --authorization-mode argument includes Node", "status": "PASS", "scored": true}
+   ]}]},
+ {"id": "4", "version": "cis-1.8", "text": "Worker Node Security Configuration", "node_type": "node",
+  "tests": [{"section": "4.2", "desc": "Kubelet",
+   "results": [{"test_number": "4.2.1", "test_desc": "Ensure that the --anonymous-auth argument is set to false", "status": "FAIL", "scored": true,
+                "remediation": "Set authentication: anonymous: enabled: false in the kubelet config"}]}]}
+], "Totals": {"total_pass": 1, "total_fail": 2, "total_warn": 1, "total_info": 0}}

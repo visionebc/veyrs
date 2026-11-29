@@ -1,0 +1,33 @@
+[
+ {
+  "check_type": "terraform",
+  "results": {
+   "passed_checks": [
+    {
+     "check_id": "CKV_AWS_19",
+     "check_name": "Ensure S3 encryption",
+     "file_path": "/main.tf",
+     "resource": "aws_s3_bucket.logs"
+    }
+   ],
+   "failed_checks": [
+    {
+     "check_id": "CKV_AWS_20",
+     "check_name": "Ensure the S3 bucket is not public",
+     "file_path": "/main.tf",
+     "file_line_range": [
+      1,
+      9
+     ],
+     "resource": "aws_s3_bucket.logs",
+     "severity": "HIGH",
+     "guideline": "https://docs.example.net/ckv-aws-20"
+    }
+   ]
+  },
+  "summary": {
+   "passed": 1,
+   "failed": 1
+  }
+ }
+]

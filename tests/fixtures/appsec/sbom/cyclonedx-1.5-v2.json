@@ -1,0 +1,155 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.5",
+ "serialNumber": "urn:uuid:3e671687-395b-41f5-a30f-a58921a69b80",
+ "version": 1,
+ "metadata": {
+  "timestamp": "2026-11-01T10:00:00Z",
+  "tools": {
+   "components": [
+    {
+     "type": "application",
+     "name": "sbom-tool",
+     "version": "2.0"
+    }
+   ]
+  },
+  "component": {
+   "type": "application",
+   "bom-ref": "app",
+   "name": "shop-web",
+   "version": "1.0.0"
+  }
+ },
+ "components": [
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/express@4.18.2",
+   "name": "express",
+   "version": "4.18.2",
+   "purl": "pkg:npm/express@4.18.2",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ],
+   "hashes": [
+    {
+     "alg": "SHA-256",
+     "content": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   ],
+   "supplier": {
+    "name": "Example Supplier"
+   }
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/qs@6.5.2",
+   "name": "qs",
+   "version": "6.5.2",
+   "purl": "pkg:npm/qs@6.5.2",
+   "licenses": [
+    {
+     "license": {
+      "id": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/%40acme/internal-utils@99.0.0",
+   "group": "@acme",
+   "name": "internal-utils",
+   "version": "99.0.0",
+   "purl": "pkg:npm/%40acme/internal-utils@99.0.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "Proprietary"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/netlib@1.0.0",
+   "name": "netlib",
+   "version": "1.0.0",
+   "purl": "pkg:npm/netlib@1.0.0",
+   "licenses": [
+    {
+     "license": {
+      "id": "AGPL-3.0-only"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:pypi/requests@2.19.0",
+   "name": "requests",
+   "version": "2.19.0",
+   "purl": "pkg:pypi/requests@2.19.0",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "log4j",
+   "group": "org.apache.logging.log4j",
+   "name": "log4j-core",
+   "version": "2.14.1",
+   "purl": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1",
+   "cpe": "cpe:2.3:a:apache:log4j:2.14.1:*:*:*:*:*:*:*",
+   "licenses": [
+    {
+     "license": {
+      "id": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "bom-ref": "pkg:npm/axios@1.6.0",
+   "name": "axios",
+   "version": "1.6.0",
+   "purl": "pkg:npm/axios@1.6.0",
+   "licenses": [
+    {
+     "license": {
+      "id": "MIT"
+     }
+    }
+   ]
+  }
+ ],
+ "dependencies": [
+  {
+   "ref": "app",
+   "dependsOn": [
+    "pkg:npm/express@4.18.2",
+    "pkg:npm/axios@1.6.0",
+    "pkg:npm/%40acme/internal-utils@99.0.0",
+    "pkg:npm/netlib@1.0.0",
+    "pkg:pypi/requests@2.19.0",
+    "log4j"
+   ]
+  },
+  {
+   "ref": "pkg:npm/express@4.18.2",
+   "dependsOn": [
+    "pkg:npm/qs@6.5.2"
+   ]
+  }
+ ]
+}

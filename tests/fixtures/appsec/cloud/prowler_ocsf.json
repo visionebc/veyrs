@@ -1,0 +1,90 @@
+[
+ {
+  "metadata": {
+   "event_code": "s3_bucket_public_access",
+   "product": {
+    "name": "Prowler"
+   }
+  },
+  "finding_info": {
+   "uid": "f1",
+   "title": "S3 bucket allows public access"
+  },
+  "status_code": "FAIL",
+  "severity": "High",
+  "status_detail": "Bucket acme-logs is public.",
+  "cloud": {
+   "provider": "aws",
+   "account": {
+    "uid": "111122223333"
+   },
+   "region": "eu-central-1"
+  },
+  "resources": [
+   {
+    "uid": "arn:aws:s3:::acme-logs",
+    "name": "acme-logs",
+    "region": "eu-central-1",
+    "type": "AwsS3Bucket",
+    "labels": [
+     "env:prod"
+    ]
+   }
+  ],
+  "remediation": {
+   "desc": "Block public access."
+  }
+ },
+ {
+  "metadata": {
+   "event_code": "s3_bucket_default_encryption"
+  },
+  "finding_info": {
+   "uid": "f2",
+   "title": "S3 bucket default encryption"
+  },
+  "status_code": "PASS",
+  "severity": "Medium",
+  "cloud": {
+   "provider": "aws",
+   "account": {
+    "uid": "111122223333"
+   },
+   "region": "eu-central-1"
+  },
+  "resources": [
+   {
+    "uid": "arn:aws:s3:::acme-logs",
+    "name": "acme-logs",
+    "region": "eu-central-1",
+    "type": "AwsS3Bucket"
+   }
+  ]
+ },
+ {
+  "metadata": {
+   "event_code": "ec2_instance_public_ip"
+  },
+  "finding_info": {
+   "uid": "f3",
+   "title": "EC2 instance has a public IP"
+  },
+  "status_code": "FAIL",
+  "severity": "Medium",
+  "cloud": {
+   "provider": "aws",
+   "account": {
+    "uid": "111122223333"
+   },
+   "region": "us-east-1"
+  },
+  "resources": [
+   {
+    "uid": "arn:aws:ec2:us-east-1:111122223333:instance/i-0abc",
+    "name": "i-0abc",
+    "region": "us-east-1",
+    "type": "AwsEc2Instance"
+   }
+  ]
+ }
+]

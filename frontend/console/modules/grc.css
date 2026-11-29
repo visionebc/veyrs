@@ -1,0 +1,13 @@
+/* VEYRS Console -- GRC module. Tokens only (console.css); prefix `grc-`. */
+.grc-page { display: block; }
+.grc-disclaimer { margin: 0 0 12px; max-width: 90ch; }
+.grc-licence { display: block; max-width: 48ch; line-height: 1.45; }
+.grc-text {
+  margin: 8px 0; padding: 10px 12px; max-height: 50vh; overflow: auto;
+  background: var(--surface-2); color: var(--text); border-radius: var(--radius-sm); line-height: 1.55;
+}
+.grc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.grc-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.grc-kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; margin: 0; }
+.grc-kv dt { color: var(--text-secondary); font-weight: 500; }
+.grc-kv dd { margin: 0; color: var(--text); word-break: break-word; }

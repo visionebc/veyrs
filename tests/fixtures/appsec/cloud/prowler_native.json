@@ -1,0 +1,32 @@
+[
+ {
+  "Provider": "azure",
+  "CheckID": "storage_secure_transfer_required_is_enabled",
+  "CheckTitle": "Storage account requires secure transfer",
+  "Status": "FAIL",
+  "StatusExtended": "Secure transfer is off.",
+  "Severity": "medium",
+  "ServiceName": "storage",
+  "AccountId": "sub-0001",
+  "Region": "westeurope",
+  "ResourceId": "/subscriptions/sub-0001/resourceGroups/rg/providers/Microsoft.Storage/storageAccounts/acmedata",
+  "ResourceName": "acmedata",
+  "ResourceType": "Microsoft.Storage/storageAccounts",
+  "ResourceTags": {
+   "owner": "team-data",
+   "env": "prod"
+  }
+ },
+ {
+  "Provider": "azure",
+  "CheckID": "storage_ensure_minimum_tls_version_12",
+  "CheckTitle": "Storage account minimum TLS 1.2",
+  "Status": "PASS",
+  "Severity": "medium",
+  "ServiceName": "storage",
+  "AccountId": "sub-0001",
+  "Region": "westeurope",
+  "ResourceId": "/subscriptions/sub-0001/resourceGroups/rg/providers/Microsoft.Storage/storageAccounts/acmedata",
+  "ResourceType": "Microsoft.Storage/storageAccounts"
+ }
+]

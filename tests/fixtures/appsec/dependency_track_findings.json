@@ -1,0 +1,4 @@
+[{"component": {"uuid": "c0000000-0000-4000-8000-000000000002", "name": "lodash", "version": "4.17.15", "purl": "pkg:npm/lodash@4.17.15"},
+  "vulnerability": {"uuid": "d0000000-0000-4000-8000-000000000002", "source": "GITHUB", "vulnId": "GHSA-p6mc-m468-83gw",
+                    "title": "Prototype pollution", "severity": "HIGH", "cwes": [{"cweId": 1321}], "aliases": [{"cveId": "CVE-2020-8203"}]},
+  "analysis": {"state": "NOT_SET", "isSuppressed": false}}]

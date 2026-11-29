@@ -1,0 +1,13 @@
+/* VEYRS Console -- Posture dashboards. Tokens only (console.css); prefixes `dash-`, `rep-`. */
+.dash-body { min-width: 0; }
+.dash-drill { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.dash-meter { display: flex; align-items: center; gap: 16px; }
+.dash-meter .value { font-size: 26px; font-weight: 600; color: var(--text); }
+.dash-editbar { margin: 0 0 14px; }
+.dash-editctl { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dash-editctl select { width: auto; max-width: 280px; }
+.dash-tools { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.dash-edit { outline: 1px dashed var(--border); outline-offset: 2px; cursor: grab; }
+.dash-edit:focus-within { outline-color: var(--primary); }
+.rep-card { display: flex; flex-direction: column; gap: 8px; }
+.rep-card > h2 { margin: 0; }

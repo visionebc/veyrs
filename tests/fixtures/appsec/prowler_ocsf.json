@@ -1,0 +1,12 @@
+[
+ {"metadata": {"event_code": "s3_bucket_public_access", "product": {"name": "Prowler", "vendor_name": "Prowler"}},
+  "severity": "High", "status_code": "FAIL", "status_detail": "S3 Bucket acme-assets is publicly accessible.",
+  "finding_info": {"uid": "prowler-aws-s3_bucket_public_access-111122223333-eu-west-1-acme-assets", "title": "Ensure S3 buckets are not publicly accessible"},
+  "cloud": {"provider": "aws", "region": "eu-west-1", "account": {"uid": "111122223333", "name": "acme-prod"}},
+  "resources": [{"uid": "arn:aws:s3:::acme-assets", "name": "acme-assets", "region": "eu-west-1", "type": "AwsS3Bucket", "labels": ["env:prod"]}],
+  "remediation": {"desc": "Block public access on the bucket."}},
+ {"metadata": {"event_code": "iam_root_mfa_enabled"}, "severity": "Critical", "status_code": "PASS",
+  "finding_info": {"title": "Ensure MFA is enabled for the root account"},
+  "cloud": {"provider": "aws", "region": "us-east-1", "account": {"uid": "111122223333"}},
+  "resources": [{"uid": "arn:aws:iam::111122223333:root", "type": "AwsIamUser"}]}
+]

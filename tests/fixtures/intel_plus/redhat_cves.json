@@ -1,0 +1,8 @@
+[
+  {"CVE": "CVE-2099-1002", "severity": "important", "public_date": "2099-02-01T00:00:00Z",
+   "advisories": ["RHSA-2099:0101"], "bugzilla": "2099001",
+   "bugzilla_description": "kernel: example local privilege escalation",
+   "cvss_score": null, "cvss_scoring_vector": null, "CWE": "CWE-416",
+   "affected_packages": ["kernel-0:6.1.0-1.el9"], "resource_url": "https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2099-1002.json",
+   "cvss3_scoring_vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H", "cvss3_score": "7.8"}
+]

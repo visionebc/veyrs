@@ -1,0 +1,55 @@
+[Unit]
+Description=VEYRS Sentinel responder (the only process that writes to a WAF)
+Documentation=file:///opt/veyrs/docs/security/sentinel-isolation.md
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# A DIFFERENT system user from the API (veyrs). It is the only holder of the
+# device write credentials: the root-owned 0600 file below is handed to THIS
+# unit by systemd (LoadCredential copies it into a directory only this service
+# can read), so the API process cannot read it, and neither can any other
+# unit. install.sh creates the user and /etc/veyrs-responder (root, 0700).
+User=veyrs-responder
+Group=veyrs-responder
+WorkingDirectory=/opt/veyrs/backend
+EnvironmentFile=/opt/veyrs/.env
+Environment=PYTHONPATH=/opt/veyrs/backend
+Environment=PYTHONUNBUFFERED=1
+Environment=VEYRS_API_USER=veyrs
+LoadCredential=devices.json:/etc/veyrs-responder/credentials.json
+# Do nothing while the sentinel module is off (exit 1 = condition failed).
+ExecCondition=/opt/veyrs/venv/bin/python -m veyrs modules is-enabled sentinel
+ExecStart=/opt/veyrs/venv/bin/python -m veyrs sentinel-responder
+TimeoutStartSec=300
+Nice=5
+
+# --- hardening
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+UMask=0077
+# It needs nothing on disk but the code (read-only) and its credential.
+InaccessiblePaths=-/opt/veyrs/var -/opt/veyrs/.env.test -/etc/veyrs

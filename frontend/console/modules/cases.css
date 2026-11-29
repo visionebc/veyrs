@@ -1,0 +1,36 @@
+/* VEYRS Console -- Cases module.
+   Tokens only (console.css / veyrs-tokens.css); no colour literals, radii on
+   the 3/5/8 scale through --radius-*. Everything here is prefixed `cs-`. */
+
+.cs-filters { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: end; margin: 14px 0; }
+.cs-filters input[type="search"] { min-width: 220px; }
+.cs-kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 8px 0; }
+.cs-kv dt { color: var(--text-secondary); font-size: 12px; }
+.cs-kv dd { margin: 0; overflow-wrap: anywhere; }
+.cs-list { margin: 6px 0; padding-left: 18px; }
+.cs-list li { margin: 4px 0; }
+.cs-asset { padding: 8px 0; border-top: 1px solid var(--border); }
+.cs-asset:first-of-type { border-top: 0; }
+.cs-vuln-note { font-weight: 600; color: var(--veyrs-critical); }
+.cs-hash { max-width: 220px; overflow-wrap: anywhere; }
+
+/* TLP / PAP: the standard colours carry meaning, rendered through tokens */
+.cs-tlp { font-family: var(--font-mono); font-size: 10px; letter-spacing: .03em; }
+.cs-tlp-clear { background: var(--surface-2); color: var(--text); }
+.cs-tlp-green, .cs-pap-green { background: color-mix(in srgb, var(--veyrs-remediated) 16%, transparent); color: var(--veyrs-remediated); }
+.cs-tlp-amber, .cs-tlp-amber-strict, .cs-pap-amber { background: color-mix(in srgb, var(--veyrs-warning) 18%, transparent); color: var(--veyrs-warning); }
+.cs-tlp-red, .cs-pap-red { background: color-mix(in srgb, var(--veyrs-critical) 16%, transparent); color: var(--veyrs-critical); }
+.cs-pap-clear { background: var(--surface-2); color: var(--text); }
+
+/* timeline */
+.cs-timeline { list-style: none; margin: 0; padding: 0; }
+.cs-tl { padding: 6px 0 6px 12px; margin-left: 4px; border-left: 2px solid var(--border); }
+.cs-tl-alert { border-left-color: var(--veyrs-warning); }
+.cs-tl-event { border-left-color: var(--primary); }
+.cs-tl-note { border-left-color: var(--gold); }
+.cs-tl-case, .cs-tl-task { border-left-color: var(--border); }
+.cs-note { padding: 8px 0; border-top: 1px solid var(--border); }
+.cs-note:first-of-type { border-top: 0; }
+
+/* inline checkbox labels */
+.cs-check { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }

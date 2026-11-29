@@ -1,0 +1,21 @@
+[
+  {
+    "ghsa_id": "GHSA-cccc-dddd-0002",
+    "cve_id": null,
+    "url": "https://api.github.com/advisories/GHSA-cccc-dddd-0002",
+    "html_url": "https://github.com/advisories/GHSA-cccc-dddd-0002",
+    "summary": "Malicious code in exampel-lib (typosquat)",
+    "type": "malware",
+    "severity": "critical",
+    "identifiers": [{"value": "GHSA-cccc-dddd-0002", "type": "GHSA"}],
+    "published_at": "2099-01-11T09:00:00Z",
+    "updated_at": "2099-01-13T10:00:00Z",
+    "withdrawn_at": null,
+    "vulnerabilities": [
+      {"package": {"ecosystem": "npm", "name": "exampel-lib"},
+       "vulnerable_version_range": ">= 0", "first_patched_version": null}
+    ],
+    "cvss": {"vector_string": null, "score": null},
+    "cwes": []
+  }
+]

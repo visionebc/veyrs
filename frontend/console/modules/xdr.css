@@ -1,0 +1,14 @@
+/* VEYRS Console -- XDR module. Tokens only (console.css); prefix `xdr-`.
+   One hue per security domain; every mark also carries its domain label, so
+   colour is never the only encoding. */
+.xdr-identity { --xdr-c: var(--chart-in); }
+.xdr-endpoint { --xdr-c: var(--chart-risk); }
+.xdr-network { --xdr-c: var(--chart-out); }
+.xdr-cloud { --xdr-c: var(--veyrs-ai); }
+.xdr-other { --xdr-c: var(--veyrs-neutral); }
+.xdr-d { border: 1px solid var(--xdr-c); color: var(--text); background: var(--surface); }
+.xdr-path { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 8px; }
+.xdr-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.xdr-err { display: block; max-width: 40ch; color: var(--veyrs-danger); overflow-wrap: anywhere; }
+.xdr-lanes { width: 100%; height: auto; display: block; }
+.xdr-dot { fill: var(--xdr-c); stroke: var(--surface); stroke-width: 1.5; }

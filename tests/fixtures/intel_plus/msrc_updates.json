@@ -1,0 +1,7 @@
+{"@odata.context": "https://api.msrc.microsoft.com/cvrf/v3.0/$metadata#updates",
+ "value": [
+   {"ID": "2099-Jan", "Alias": "2099-Jan", "DocumentTitle": "January 2099 Security Updates",
+    "Severity": null, "InitialReleaseDate": "2099-01-13T08:00:00Z",
+    "CurrentReleaseDate": "2099-01-20T08:00:00Z",
+    "CvrfUrl": "https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2099-Jan"}
+ ]}

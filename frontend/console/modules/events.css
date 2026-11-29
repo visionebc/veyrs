@@ -1,0 +1,94 @@
+/* VEYRS Console -- Security events module.
+   Tokens only (console.css / veyrs-tokens.css); no colour literals, radii on
+   the 3/5/8 scale through --radius-*. Everything here is prefixed `ev-`. */
+
+/* ── Event search: editor + fields side list ─────────────────────────── */
+.ev-search { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr) 280px; align-items: start; }
+@media (max-width: 980px) { .ev-search { grid-template-columns: minmax(0, 1fr); } }
+.ev-editor { width: 100%; min-height: 120px; line-height: 1.55; tab-size: 2; }
+.ev-controls { margin: 12px 0 0; }
+.ev-side { display: flex; flex-direction: column; gap: 8px; max-height: 460px; min-height: 0; }
+.ev-side > h2 { margin: 0; }
+.ev-fields { list-style: none; margin: 0; padding: 0; overflow-y: auto; min-height: 0; flex: 1 1 auto; }
+.ev-field {
+  display: flex; width: 100%; justify-content: space-between; align-items: baseline; gap: 8px;
+  padding: 5px 6px; border: 0; border-radius: var(--radius-sm); background: none;
+  color: var(--text); font: inherit; text-align: left; cursor: pointer;
+}
+.ev-field:hover { background: var(--surface-2); }
+.ev-field:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; background: var(--surface-2); }
+.ev-caret {
+  margin: 8px 0 4px; padding: 8px 10px; overflow-x: auto; white-space: pre;
+  background: var(--surface-2); color: var(--text); border-radius: var(--radius-sm);
+}
+.ev-caret b { color: var(--veyrs-danger); }
+
+/* ── Results ─────────────────────────────────────────────────────────── */
+.ev-stats { margin: 18px 0 6px; color: var(--text-secondary); gap: 6px 14px; }
+.ev-plan { margin: 0 0 12px; }
+.ev-colpick { margin: 0 0 10px; font-size: 12px; }
+.ev-colpick > summary { cursor: pointer; width: max-content; color: var(--text-secondary); font-weight: 500; }
+.ev-colpick > summary:hover { color: var(--text); }
+.ev-colpick > .checkgrid { margin-top: 8px; }
+
+/* JSON tree: keys in the link hue, values neutral; nothing here is a status. */
+.ev-json {
+  max-height: 50vh; overflow: auto; padding: 8px 10px; border-radius: var(--radius);
+  background: var(--surface-2); font-family: var(--font-mono); font-size: 12px; line-height: 1.6;
+}
+.ev-json ul { list-style: none; margin: 0; padding-left: 16px; }
+.ev-json > ul { padding-left: 0; }
+.ev-json summary { cursor: pointer; }
+.ev-json summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+.ev-jk { color: var(--link); }
+.ev-jstr { color: var(--text); word-break: break-word; }
+.ev-jnum { color: var(--gold); }
+.ev-jnull { color: var(--text-muted); font-style: italic; }
+.ev-raw {
+  max-height: 30vh; overflow: auto; margin: 0; padding: 8px 10px;
+  background: var(--surface-2); color: var(--text); border-radius: var(--radius);
+}
+.ev-doc > summary { cursor: pointer; color: var(--text-secondary); font-size: 12px; }
+.ev-doc > .ev-json { margin-top: 6px; min-width: 260px; }
+
+/* ── Sources ─────────────────────────────────────────────────────────── */
+.ev-err { margin-top: 3px; max-width: 36ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--veyrs-danger); }
+td.ev-rate-bad { color: var(--veyrs-warning); font-weight: 600; }
+
+/* ── Chart series: one custom property per series, read by every mark ─── */
+.ev-s0 { --ev-c: var(--chart-risk); }
+.ev-s1 { --ev-c: var(--chart-in); }
+.ev-s2 { --ev-c: var(--chart-out); }
+.ev-s3 { --ev-c: var(--gold); }
+.ev-s4 { --ev-c: var(--veyrs-ai); }
+.ev-s5 { --ev-c: var(--veyrs-info); }
+.ev-s6 { --ev-c: var(--link); }
+.ev-s7 { --ev-c: var(--veyrs-accepted-risk); }
+.ev-s-orig { --ev-c: color-mix(in srgb, var(--primary) 30%, transparent); }
+.ev-s-dec { --ev-c: var(--primary); }
+.ev-line { fill: none; stroke: var(--ev-c, var(--primary)); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.ev-dot { fill: var(--ev-c, var(--primary)); }
+.ev-area { fill: var(--ev-c, var(--primary)); fill-opacity: .14; }
+.legend .sw.ev-sw { height: 8px; background: var(--ev-c, var(--primary)); }
+
+/* ── Entity risk ─────────────────────────────────────────────────────── */
+.ev-meter-cell { display: inline-flex; align-items: center; gap: 8px; font-variant-numeric: tabular-nums; }
+.ev-meter { display: block; flex: none; }
+.ev-track { fill: var(--surface-2); }
+.ev-bar { fill: var(--primary); }
+.ev-bar-over { fill: var(--veyrs-danger); }
+.ev-bar-orig { fill: color-mix(in srgb, var(--primary) 30%, transparent); }
+.ev-thr { stroke: var(--text-secondary); stroke-width: 1.5; stroke-dasharray: 2 2; }
+.ev-breakdown .ev-lab { font: 500 11.5px var(--font-sans); fill: var(--text); }
+.ev-breakdown .ev-val { font: 600 11.5px var(--font-sans); fill: var(--text-secondary); font-variant-numeric: tabular-nums; }
+
+/* ── Maintenance windows form ────────────────────────────────────────── */
+.ev-fieldset { border: 0; padding: 0; margin: 0 0 12px; min-width: 0; }
+.ev-days { display: flex; flex-wrap: wrap; gap: 6px; }
+.ev-days > label {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; font-size: 12.5px;
+  border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); cursor: pointer;
+}
+.ev-days > label:hover { border-color: var(--border-strong); }
+.ev-days > label:has(input:checked) { border-color: var(--primary); background: color-mix(in srgb, var(--primary) 10%, transparent); }
+.ev-days > label > input[type=checkbox] { width: auto; margin: 0; }

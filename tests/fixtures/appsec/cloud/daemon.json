@@ -1,0 +1,10 @@
+{
+ "hosts": [
+  "unix:///var/run/docker.sock",
+  "tcp://0.0.0.0:2375"
+ ],
+ "insecure-registries": [
+  "registry.example.net:5000"
+ ],
+ "log-driver": "json-file"
+}

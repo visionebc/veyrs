@@ -1,0 +1,49 @@
+[Unit]
+Description=VEYRS security events: ingest worker (Redis Streams -> event store)
+Documentation=https://veyrs-docs.example.com/deployment.html
+After=network-online.target postgresql.service redis-server.service
+Wants=network-online.target
+# Started and stopped by `veyrs modules sync-units` with the "events" module.
+
+[Service]
+Type=exec
+User=veyrs
+Group=veyrs
+WorkingDirectory=/opt/veyrs
+EnvironmentFile=/opt/veyrs/.env
+Environment=PYTHONPATH=/opt/veyrs/backend
+Environment=PYTHONUNBUFFERED=1
+# Do not even start while the module is off (exit 1 = condition failed, not an error).
+ExecCondition=/opt/veyrs/venv/bin/python -m veyrs modules is-enabled events
+ExecStart=/opt/veyrs/venv/bin/python -m veyrs ingest-worker
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=30
+MemoryMax=512M
+
+# --- hardening (as veyrs-api.service)
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+# Drains veyrs:ev:<org> streams (consumer group "ingest"). Several workers on
+# several nodes share the load; one per node is the default.
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/veyrs/var
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

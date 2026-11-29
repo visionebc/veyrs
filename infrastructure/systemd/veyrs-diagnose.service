@@ -1,0 +1,35 @@
+[Unit]
+Description=VEYRS diagnostics collector (records which units run on this node, for Administration > Diagnostics)
+Documentation=file:///opt/veyrs/docs/functional/diagnostics.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# The service account, not root: reading unit state over D-Bus needs no
+# privilege, and the report is one row in the database. Every app node runs
+# this, primary and secondary: a failover pair is judged as a pair.
+User=veyrs
+Group=veyrs
+WorkingDirectory=/opt/veyrs/backend
+EnvironmentFile=/opt/veyrs/.env
+Environment=PYTHONPATH=/opt/veyrs/backend
+ExecStart=/opt/veyrs/venv/bin/python -m veyrs diagnose collect
+TimeoutStartSec=60
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+UMask=0077
