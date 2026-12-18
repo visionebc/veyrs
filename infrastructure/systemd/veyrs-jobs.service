@@ -1,0 +1,46 @@
+[Unit]
+Description=VEYRS module jobs (runs the due jobs of every enabled module)
+Documentation=file:///opt/veyrs/docs/functional/modules.md
+After=network-online.target postgresql.service veyrs-api.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# The service account, like veyrs-api: a module job reads and writes the
+# database and nothing else. `veyrs jobs run-due` takes a PostgreSQL advisory
+# lock per job, so every app node may run this timer: the second node to reach
+# a job records it as `skipped` instead of running it twice.
+User=veyrs
+Group=veyrs
+WorkingDirectory=/opt/veyrs/backend
+EnvironmentFile=/opt/veyrs/.env
+Environment=PYTHONPATH=/opt/veyrs/backend
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/veyrs/venv/bin/python -m veyrs jobs run-due
+# A tick, not a daemon: a job that has not finished in 15 minutes is stuck on a
+# remote system. Killing it releases its advisory lock with the connection,
+# and the next tick retries it on its interval.
+TimeoutStartSec=900
+Nice=5
+OOMPolicy=continue
+
+# --- hardening, as veyrs-api.service.
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+# Must exist at start (226/NAMESPACE otherwise); git keeps it via var/.gitkeep.
+ReadWritePaths=/opt/veyrs/var
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+UMask=0027

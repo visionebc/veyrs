@@ -1,0 +1,12 @@
+# veyrs-docker-updater.path — Docker installs (0.56.0): start the updater when the
+# console (inside the api container) queues an update. Installed by veyrs-setup.sh
+# with the Docker stack; the spool is bind-mounted by docker/compose.updates.yaml.
+[Unit]
+Description=VEYRS (Docker): run the updater when the console queues an update
+
+[Path]
+PathExistsGlob=/opt/veyrs-docker/updates/requests/request-*.json
+Unit=veyrs-docker-updater.service
+
+[Install]
+WantedBy=multi-user.target

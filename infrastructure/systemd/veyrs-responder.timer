@@ -1,0 +1,15 @@
+[Unit]
+Description=VEYRS Sentinel responder, every 60 seconds
+Documentation=file:///opt/veyrs/docs/security/sentinel-isolation.md
+
+[Timer]
+# Started and stopped by veyrs-modules-sync (ModuleSpec.units) with the
+# sentinel module. Expiry and rollback live in this tick: while anything has
+# been applied, a node without this timer relies on the appliance's own
+# block-period alone.
+OnBootSec=60s
+OnUnitActiveSec=60s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target
