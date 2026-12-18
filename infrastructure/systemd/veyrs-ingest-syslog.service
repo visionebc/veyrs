@@ -1,0 +1,51 @@
+[Unit]
+Description=VEYRS security events: syslog receiver (UDP+TCP)
+Documentation=https://veyrs-docs.example.com/deployment.html
+After=network-online.target postgresql.service redis-server.service
+Wants=network-online.target
+# Started and stopped by `veyrs modules sync-units` with the "events" module.
+
+[Service]
+Type=exec
+User=veyrs
+Group=veyrs
+WorkingDirectory=/opt/veyrs
+EnvironmentFile=/opt/veyrs/.env
+Environment=PYTHONPATH=/opt/veyrs/backend
+Environment=PYTHONUNBUFFERED=1
+# Do not even start while the module is off (exit 1 = condition failed, not an error).
+ExecCondition=/opt/veyrs/venv/bin/python -m veyrs modules is-enabled events
+ExecStart=/opt/veyrs/venv/bin/python -m veyrs ingest-syslog
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=30
+MemoryMax=256M
+
+# --- hardening (as veyrs-api.service)
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+# Listens on VEYRS_SYSLOG_BIND:VEYRS_SYSLOG_PORT (default 0.0.0.0:5514, UDP and TCP).
+# An unprivileged port: no capability is needed. Who may send is decided by the
+# sender -> event source mapping (unknown senders are dropped and counted), so
+# open the port in the firewall only towards the log sources.
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/veyrs/var
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

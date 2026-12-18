@@ -1,0 +1,99 @@
+SPDXVersion: SPDX-2.3
+DataLicense: CC0-1.0
+SPDXID: SPDXRef-DOCUMENT
+DocumentName: shop-web
+DocumentNamespace: https://example.com/spdx/shop-web-tv
+Creator: Tool: sbom-tool-2.0
+Created: 2026-11-01T10:00:00Z
+
+Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-Package-shop-web
+
+PackageName: shop-web
+SPDXID: SPDXRef-Package-shop-web
+PackageVersion: 1.0.0
+PackageDownloadLocation: NOASSERTION
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageComment: <text>A multi-line
+comment for the package.</text>
+
+PackageName: express
+SPDXID: SPDXRef-Package-express
+PackageVersion: 4.17.1
+PackageDownloadLocation: NOASSERTION
+PackageSupplier: Organization: Example Supplier
+PackageChecksum: SHA256: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+PackageLicenseConcluded: MIT
+PackageLicenseDeclared: NOASSERTION
+PackageComment: <text>A multi-line
+comment for the package.</text>
+ExternalRef: PACKAGE-MANAGER purl pkg:npm/express@4.17.1
+
+PackageName: qs
+SPDXID: SPDXRef-Package-qs
+PackageVersion: 6.5.2
+PackageDownloadLocation: NOASSERTION
+PackageLicenseConcluded: BSD-3-Clause
+PackageLicenseDeclared: NOASSERTION
+PackageComment: <text>A multi-line
+comment for the package.</text>
+ExternalRef: PACKAGE-MANAGER purl pkg:npm/qs@6.5.2
+
+PackageName: lodash
+SPDXID: SPDXRef-Package-lodash
+PackageVersion: 4.17.20
+PackageDownloadLocation: NOASSERTION
+PackageLicenseConcluded: MIT OR GPL-3.0-only
+PackageLicenseDeclared: NOASSERTION
+PackageComment: <text>A multi-line
+comment for the package.</text>
+ExternalRef: PACKAGE-MANAGER purl pkg:npm/lodash@4.17.20
+
+PackageName: internal-utils
+SPDXID: SPDXRef-Package-internal-utils
+PackageVersion: 99.0.0
+PackageDownloadLocation: NOASSERTION
+PackageLicenseConcluded: LicenseRef-Proprietary
+PackageLicenseDeclared: NOASSERTION
+PackageComment: <text>A multi-line
+comment for the package.</text>
+ExternalRef: PACKAGE-MANAGER purl pkg:npm/%40acme/internal-utils@99.0.0
+
+PackageName: netlib
+SPDXID: SPDXRef-Package-netlib
+PackageVersion: 1.0.0
+PackageDownloadLocation: NOASSERTION
+PackageLicenseConcluded: AGPL-3.0-only
+PackageLicenseDeclared: NOASSERTION
+PackageComment: <text>A multi-line
+comment for the package.</text>
+ExternalRef: PACKAGE-MANAGER purl pkg:npm/netlib@1.0.0
+
+PackageName: requests
+SPDXID: SPDXRef-Package-requests
+PackageVersion: 2.19.0
+PackageDownloadLocation: NOASSERTION
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: NOASSERTION
+PackageComment: <text>A multi-line
+comment for the package.</text>
+ExternalRef: PACKAGE-MANAGER purl pkg:pypi/requests@2.19.0
+
+PackageName: log4j-core
+SPDXID: SPDXRef-Package-log4j-core
+PackageVersion: 2.14.1
+PackageDownloadLocation: NOASSERTION
+PackageLicenseConcluded: Apache-2.0
+PackageLicenseDeclared: NOASSERTION
+PackageComment: <text>A multi-line
+comment for the package.</text>
+ExternalRef: PACKAGE-MANAGER purl pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1
+ExternalRef: SECURITY cpe23Type cpe:2.3:a:apache:log4j:2.14.1:*:*:*:*:*:*:*
+
+Relationship: SPDXRef-Package-shop-web DEPENDS_ON SPDXRef-Package-express
+Relationship: SPDXRef-Package-shop-web DEPENDS_ON SPDXRef-Package-lodash
+Relationship: SPDXRef-Package-shop-web DEPENDS_ON SPDXRef-Package-internal-utils
+Relationship: SPDXRef-Package-shop-web DEPENDS_ON SPDXRef-Package-netlib
+Relationship: SPDXRef-Package-shop-web DEPENDS_ON SPDXRef-Package-requests
+Relationship: SPDXRef-Package-shop-web DEPENDS_ON SPDXRef-Package-log4j-core
+Relationship: SPDXRef-Package-qs DEPENDENCY_OF SPDXRef-Package-express

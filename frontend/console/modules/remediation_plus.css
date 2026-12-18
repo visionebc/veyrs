@@ -1,0 +1,18 @@
+/* VEYRS Console -- Remediation intelligence module. Tokens only; prefix `rem-`. */
+.rem-intel { width: 100%; border-collapse: collapse; font-size: 13px; }
+.rem-intel th { width: 190px; padding: 8px 10px 8px 0; text-align: left; vertical-align: top; color: var(--text-secondary); font-weight: 600; }
+.rem-intel td { padding: 8px 10px 8px 0; vertical-align: top; border-top: 1px solid var(--border); }
+.rem-intel th { border-top: 1px solid var(--border); }
+.rem-src { width: 230px; }
+.rem-links { margin: 0; padding-left: 18px; }
+.rem-links li { margin: 2px 0; word-break: break-word; }
+.rem-steps { margin: 0 0 12px; padding-left: 20px; }
+.rem-steps li { margin: 4px 0; }
+.rem-pre {
+  max-height: 50vh; overflow: auto; margin: 0; padding: 8px 10px; white-space: pre-wrap; word-break: break-word;
+  background: var(--surface-2); color: var(--text); border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 12px;
+}
+.rem-script { max-height: 62vh; white-space: pre; }
+.rem-edit { min-height: 320px; }
+.rem-kv { margin: 0; }
+.rem-kv dd { word-break: break-word; }

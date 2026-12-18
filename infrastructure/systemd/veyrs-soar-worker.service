@@ -1,0 +1,48 @@
+[Unit]
+Description=VEYRS SOAR: playbook executor (runs due playbook steps every 15 s)
+Documentation=https://veyrs-docs.example.com/deployment.html
+After=network-online.target postgresql.service redis-server.service
+Wants=network-online.target
+# Started and stopped by `veyrs modules sync-units` with the "soar" module.
+
+[Service]
+Type=exec
+User=veyrs
+Group=veyrs
+WorkingDirectory=/opt/veyrs
+EnvironmentFile=/opt/veyrs/.env
+Environment=PYTHONPATH=/opt/veyrs/backend
+Environment=PYTHONUNBUFFERED=1
+# Do not even start while the module is off (exit 1 = condition failed, not an error).
+ExecCondition=/opt/veyrs/venv/bin/python -m veyrs modules is-enabled soar
+ExecStart=/opt/veyrs/venv/bin/python -m veyrs soar-worker
+Restart=on-failure
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=30
+MemoryMax=384M
+
+# --- hardening (as veyrs-api.service)
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+# Claims due runs with FOR UPDATE SKIP LOCKED: several workers on several nodes
+# never execute a step twice. The soar.executor job is the fallback when this is not installed.
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/veyrs/var
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+
+
+[Install]
+WantedBy=multi-user.target

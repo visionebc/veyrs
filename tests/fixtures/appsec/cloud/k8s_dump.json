@@ -1,0 +1,438 @@
+{
+ "apiVersion": "v1",
+ "kind": "List",
+ "items": [
+  {
+   "kind": "ClusterRole",
+   "apiVersion": "rbac.authorization.k8s.io/v1",
+   "metadata": {
+    "name": "cluster-admin"
+   },
+   "rules": [
+    {
+     "apiGroups": [
+      "*"
+     ],
+     "resources": [
+      "*"
+     ],
+     "verbs": [
+      "*"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "ClusterRole",
+   "apiVersion": "rbac.authorization.k8s.io/v1",
+   "metadata": {
+    "name": "ops-everything"
+   },
+   "rules": [
+    {
+     "apiGroups": [
+      ""
+     ],
+     "resources": [
+      "*"
+     ],
+     "verbs": [
+      "get",
+      "list"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "ClusterRole",
+   "apiVersion": "rbac.authorization.k8s.io/v1",
+   "metadata": {
+    "name": "secret-reader"
+   },
+   "rules": [
+    {
+     "apiGroups": [
+      ""
+     ],
+     "resources": [
+      "secrets"
+     ],
+     "verbs": [
+      "get",
+      "list",
+      "watch"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "ClusterRole",
+   "apiVersion": "rbac.authorization.k8s.io/v1",
+   "metadata": {
+    "name": "system:controller:foo"
+   },
+   "rules": [
+    {
+     "apiGroups": [
+      "*"
+     ],
+     "resources": [
+      "*"
+     ],
+     "verbs": [
+      "*"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "Role",
+   "apiVersion": "rbac.authorization.k8s.io/v1",
+   "metadata": {
+    "name": "shell",
+    "namespace": "apps"
+   },
+   "rules": [
+    {
+     "apiGroups": [
+      ""
+     ],
+     "resources": [
+      "pods",
+      "pods/exec"
+     ],
+     "verbs": [
+      "get",
+      "create"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "Role",
+   "apiVersion": "rbac.authorization.k8s.io/v1",
+   "metadata": {
+    "name": "granter",
+    "namespace": "apps"
+   },
+   "rules": [
+    {
+     "apiGroups": [
+      "rbac.authorization.k8s.io"
+     ],
+     "resources": [
+      "roles",
+      "rolebindings"
+     ],
+     "verbs": [
+      "bind",
+      "escalate",
+      "get"
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "ClusterRoleBinding",
+   "apiVersion": "rbac.authorization.k8s.io/v1",
+   "metadata": {
+    "name": "alice-admin"
+   },
+   "roleRef": {
+    "apiGroup": "rbac.authorization.k8s.io",
+    "kind": "ClusterRole",
+    "name": "cluster-admin"
+   },
+   "subjects": [
+    {
+     "kind": "User",
+     "name": "alice@example.com"
+    }
+   ]
+  },
+  {
+   "kind": "ClusterRoleBinding",
+   "apiVersion": "rbac.authorization.k8s.io/v1",
+   "metadata": {
+    "name": "system:masters-binding"
+   },
+   "roleRef": {
+    "kind": "ClusterRole",
+    "name": "cluster-admin"
+   },
+   "subjects": [
+    {
+     "kind": "Group",
+     "name": "system:masters"
+    }
+   ]
+  },
+  {
+   "kind": "ClusterRoleBinding",
+   "apiVersion": "rbac.authorization.k8s.io/v1",
+   "metadata": {
+    "name": "ops-all"
+   },
+   "roleRef": {
+    "kind": "ClusterRole",
+    "name": "ops-everything"
+   },
+   "subjects": [
+    {
+     "kind": "Group",
+     "name": "ops"
+    }
+   ]
+  },
+  {
+   "kind": "ClusterRoleBinding",
+   "apiVersion": "rbac.authorization.k8s.io/v1",
+   "metadata": {
+    "name": "deployer-secrets"
+   },
+   "roleRef": {
+    "kind": "ClusterRole",
+    "name": "secret-reader"
+   },
+   "subjects": [
+    {
+     "kind": "ServiceAccount",
+     "name": "deployer",
+     "namespace": "ci"
+    }
+   ]
+  },
+  {
+   "kind": "RoleBinding",
+   "apiVersion": "rbac.authorization.k8s.io/v1",
+   "metadata": {
+    "name": "devs-shell",
+    "namespace": "apps"
+   },
+   "roleRef": {
+    "kind": "Role",
+    "name": "shell"
+   },
+   "subjects": [
+    {
+     "kind": "Group",
+     "name": "devs"
+    }
+   ]
+  },
+  {
+   "kind": "RoleBinding",
+   "apiVersion": "rbac.authorization.k8s.io/v1",
+   "metadata": {
+    "name": "lead-granter",
+    "namespace": "apps"
+   },
+   "roleRef": {
+    "kind": "Role",
+    "name": "granter"
+   },
+   "subjects": [
+    {
+     "kind": "User",
+     "name": "lead@example.com"
+    }
+   ]
+  },
+  {
+   "kind": "RoleBinding",
+   "apiVersion": "rbac.authorization.k8s.io/v1",
+   "metadata": {
+    "name": "ns-admin",
+    "namespace": "apps"
+   },
+   "roleRef": {
+    "kind": "ClusterRole",
+    "name": "cluster-admin"
+   },
+   "subjects": [
+    {
+     "kind": "User",
+     "name": "bob@example.com"
+    }
+   ]
+  },
+  {
+   "kind": "ServiceAccount",
+   "apiVersion": "v1",
+   "metadata": {
+    "name": "default",
+    "namespace": "quiet"
+   },
+   "automountServiceAccountToken": false
+  },
+  {
+   "kind": "Pod",
+   "apiVersion": "v1",
+   "metadata": {
+    "name": "web-7d9f8-abcde",
+    "namespace": "apps",
+    "labels": {
+     "pod-template-hash": "7d9f8"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "web-7d9f8",
+      "controller": true
+     }
+    ]
+   },
+   "spec": {
+    "serviceAccountName": "web",
+    "containers": [
+     {
+      "name": "web",
+      "image": "nginx:1.27",
+      "securityContext": {
+       "privileged": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Pod",
+   "apiVersion": "v1",
+   "metadata": {
+    "name": "web-7d9f8-fghij",
+    "namespace": "apps",
+    "labels": {
+     "pod-template-hash": "7d9f8"
+    },
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "ReplicaSet",
+      "name": "web-7d9f8",
+      "controller": true
+     }
+    ]
+   },
+   "spec": {
+    "serviceAccountName": "web",
+    "containers": [
+     {
+      "name": "web",
+      "image": "nginx:1.27",
+      "securityContext": {
+       "privileged": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Pod",
+   "apiVersion": "v1",
+   "metadata": {
+    "name": "agent-x1",
+    "namespace": "monitoring",
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "DaemonSet",
+      "name": "agent",
+      "controller": true
+     }
+    ]
+   },
+   "spec": {
+    "hostNetwork": true,
+    "hostPID": true,
+    "serviceAccountName": "agent",
+    "volumes": [
+     {
+      "name": "sock",
+      "hostPath": {
+       "path": "/var/run/docker.sock"
+      }
+     },
+     {
+      "name": "logs",
+      "hostPath": {
+       "path": "/var/log/app"
+      }
+     }
+    ],
+    "containers": [
+     {
+      "name": "agent",
+      "image": "agent:2",
+      "securityContext": {
+       "allowPrivilegeEscalation": true
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Pod",
+   "apiVersion": "v1",
+   "metadata": {
+    "name": "batch-1",
+    "namespace": "apps"
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "job",
+      "image": "busybox"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Pod",
+   "apiVersion": "v1",
+   "metadata": {
+    "name": "quiet-1",
+    "namespace": "quiet"
+   },
+   "spec": {
+    "containers": [
+     {
+      "name": "q",
+      "image": "busybox"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Pod",
+   "apiVersion": "v1",
+   "metadata": {
+    "name": "kube-proxy-abc",
+    "namespace": "kube-system",
+    "ownerReferences": [
+     {
+      "apiVersion": "apps/v1",
+      "kind": "DaemonSet",
+      "name": "kube-proxy",
+      "controller": true
+     }
+    ]
+   },
+   "spec": {
+    "hostNetwork": true,
+    "containers": [
+     {
+      "name": "kube-proxy",
+      "image": "kube-proxy",
+      "securityContext": {
+       "privileged": true
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "metadata": {
+  "resourceVersion": ""
+ }
+}

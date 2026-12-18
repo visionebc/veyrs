@@ -1,0 +1,27 @@
+/* VEYRS Console -- Intelligence+ module (intel_plus).
+   Tokens only (console.css / veyrs-tokens.css); no colour literals, radii on
+   the brand scale through --radius-*. Everything here is prefixed `ip-`. */
+
+/* ── Milestone strip and score tiles ─────────────────────────────────── */
+.ip-milestones { margin-top: 12px; }
+.ip-value { font-size: 18px; }
+
+/* ── Exploitability timeline (SVG) ───────────────────────────────────── */
+.ip-timeline { display: block; width: 100%; height: auto; margin-top: 8px; }
+.ip-lane { stroke: var(--chart-grid); stroke-width: 1; }
+.ip-axis { stroke: var(--border-strong); stroke-width: 1; }
+.ip-lane-label, .ip-tick { fill: var(--text-secondary); font-size: 11px; }
+.ip-dot { stroke: var(--surface); stroke-width: 1.5; fill: var(--veyrs-info); }
+.ip-dot.ip-lane-intel { fill: var(--veyrs-info); }
+.ip-dot.ip-lane-exploit { fill: var(--veyrs-danger); }
+.ip-dot.ip-lane-epss { fill: var(--veyrs-warning); }
+.ip-dot.ip-lane-fix { fill: var(--veyrs-success); }
+.ip-dot.ip-lane-finding { fill: var(--primary); }
+.ip-dot.ip-milestone { stroke: var(--text); stroke-width: 2; }
+
+/* ── Factor effect bars ──────────────────────────────────────────────── */
+.ip-bar { display: inline-block; width: 90px; height: 8px; vertical-align: middle;
+  border-radius: var(--radius-sm); overflow: hidden; }
+.ip-bar-track { fill: var(--surface-2); }
+.ip-bar-fill { fill: var(--veyrs-high); }
+.ip-bar-neg { fill: var(--veyrs-success); }

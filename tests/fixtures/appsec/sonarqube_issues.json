@@ -1,0 +1,36 @@
+{
+  "total": 4, "p": 1, "ps": 100,
+  "paging": {"pageIndex": 1, "pageSize": 100, "total": 4},
+  "issues": [
+    {"key": "AYx-issue-0001", "rule": "javasecurity:S3649", "severity": "BLOCKER",
+     "component": "acme-web:src/main/java/com/acme/UserDao.java", "project": "acme-web",
+     "branch": "main", "line": 42,
+     "textRange": {"startLine": 42, "endLine": 42, "startOffset": 8, "endOffset": 60},
+     "message": "Change this code to not construct SQL queries directly from user-controlled data.",
+     "type": "VULNERABILITY", "status": "OPEN", "tags": ["cwe", "owasp-a1"],
+     "impacts": [{"softwareQuality": "SECURITY", "severity": "HIGH"}]},
+    {"key": "AYx-issue-0002", "rule": "java:S2068", "severity": "CRITICAL",
+     "component": "acme-web:src/main/resources/application.properties", "project": "acme-web",
+     "line": 7, "message": "Review this potentially hard-coded password.",
+     "type": "VULNERABILITY", "status": "OPEN", "tags": ["cwe"]},
+    {"key": "AYx-issue-0003", "rule": "java:S1192", "severity": "MINOR",
+     "component": "acme-web:src/main/java/com/acme/App.java", "project": "acme-web",
+     "line": 3, "message": "Define a constant instead of duplicating this literal.",
+     "type": "CODE_SMELL", "status": "OPEN", "tags": [],
+     "impacts": [{"softwareQuality": "MAINTAINABILITY", "severity": "LOW"}]},
+    {"key": "AYx-issue-0004", "rule": "javasecurity:S5131", "severity": "MAJOR",
+     "component": "acme-web:src/main/java/com/acme/View.java", "project": "acme-web",
+     "line": 9, "message": "Fixed already.", "type": "VULNERABILITY",
+     "status": "CLOSED", "resolution": "FIXED"}
+  ],
+  "components": [
+    {"key": "acme-web:src/main/java/com/acme/UserDao.java", "qualifier": "FIL",
+     "path": "src/main/java/com/acme/UserDao.java"}
+  ],
+  "rules": [
+    {"key": "javasecurity:S3649", "name": "Database queries should not be vulnerable to injection attacks",
+     "securityStandards": ["cwe:89", "cwe:943", "owaspTop10-2021:a3", "owaspTop10:a1"]},
+    {"key": "java:S2068", "name": "Hard-coded credentials are security-sensitive",
+     "securityStandards": ["cwe:798", "cwe:259", "owaspTop10-2021:a7"]}
+  ]
+}
