@@ -1,0 +1,21 @@
+[Unit]
+Description=VEYRS module units (start the workers of enabled modules, stop the others)
+Documentation=file:///opt/veyrs/docs/functional/modules.md
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Root on purpose, and only to enable/disable --now the units the optional
+# modules declare (ModuleSpec.units). The API that records the switch is
+# sandboxed and cannot start or stop anything. Every app node runs this: units
+# are per node. If the switch cannot be read, nothing changes.
+User=root
+WorkingDirectory=/opt/veyrs/backend
+EnvironmentFile=/opt/veyrs/.env
+Environment=PYTHONPATH=/opt/veyrs/backend
+ExecStart=/opt/veyrs/venv/bin/python -m veyrs modules sync-units
+TimeoutStartSec=180
+PrivateTmp=yes
+ProtectHome=yes
+UMask=0077
