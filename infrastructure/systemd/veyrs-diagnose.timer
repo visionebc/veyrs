@@ -1,0 +1,13 @@
+[Unit]
+Description=VEYRS diagnostics collector, every minute
+Documentation=file:///opt/veyrs/docs/functional/diagnostics.md
+
+[Timer]
+# A node whose report is older than five minutes is shown as "not reporting":
+# one run a minute leaves room for four misses before that.
+OnBootSec=30s
+OnUnitActiveSec=60s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

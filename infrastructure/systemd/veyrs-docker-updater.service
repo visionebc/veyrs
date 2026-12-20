@@ -1,0 +1,14 @@
+# veyrs-docker-updater.service — Docker installs (0.56.0): the privileged half of
+# the console update. Verifies the uploaded release with the INSTALLED key, then
+# runs the installed offline updater (backup, images, /healthz). See
+# scripts/veyrs-docker-updater.sh.
+[Unit]
+Description=VEYRS (Docker): apply an update queued by the console
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /opt/veyrs-docker/current/scripts/veyrs-docker-updater.sh
+# A backup, a 300 MB image load and a stack recreate.
+TimeoutStartSec=3600
