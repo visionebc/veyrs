@@ -1,0 +1,35 @@
+/* VEYRS Console -- Threat hunting module.
+   Tokens only; radii through --radius-*. Everything here is prefixed `hu-`. */
+
+.hu-editor { width: 100%; min-height: 110px; line-height: 1.55; tab-size: 2; }
+.hu-queries, .hu-templates, .hu-notes, .hu-timeline { list-style: none; margin: 0; padding: 0; }
+.hu-queries > li, .hu-templates > li { padding: 12px 0; border-bottom: 1px solid var(--border); }
+.hu-queries > li:last-child, .hu-templates > li:last-child { border-bottom: 0; }
+.hu-queries pre, .hu-templates pre {
+  margin: 6px 0; padding: 8px 10px; background: var(--surface-2); border-radius: var(--radius-sm); overflow-x: auto;
+}
+.hu-notes > li { margin-bottom: 10px; }
+.hu-timeline > li { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; padding: 8px 0 8px 14px;
+  border-left: 2px solid var(--border); }
+
+/* ATT&CK matrix: one column per tactic, one cell per technique. */
+.hu-matrix { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(150px, 1fr); gap: 8px; overflow-x: auto;
+  padding-bottom: 8px; margin-top: 12px; }
+.hu-col { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.hu-col > h3 { margin: 0 0 4px; font-size: 12.5px; }
+.hu-cell { display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); color: var(--text); text-decoration: none; font-size: 12px; }
+.hu-cell:hover, .hu-cell:focus-visible { border-color: var(--primary); outline: none; }
+.hu-cell-name { color: var(--text-secondary); }
+.hu-cov-detected {
+  background: color-mix(in srgb, var(--veyrs-remediated) 16%, transparent);
+  border-color: color-mix(in srgb, var(--veyrs-remediated) 35%, transparent);
+}
+.hu-cov-hunted { background: color-mix(in srgb, var(--link) 14%, transparent); border-color: color-mix(in srgb, var(--link) 32%, transparent); }
+.hu-cov-progress {
+  background: color-mix(in srgb, var(--veyrs-warning) 12%, transparent);
+  border-color: color-mix(in srgb, var(--veyrs-warning) 30%, transparent);
+}
+.hu-cov-gap { background: var(--surface); }
+.hu-cov-key { display: inline-block; width: 12px; height: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border);
+  vertical-align: middle; margin-left: 10px; }

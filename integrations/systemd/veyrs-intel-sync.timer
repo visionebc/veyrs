@@ -1,0 +1,24 @@
+[Unit]
+Description=VEYRS intelligence refresh tick
+Documentation=file:/opt/veyrs/scripts/sync-intel.sh
+
+[Timer]
+# HOURLY TICK, NOT A SCHEDULE. Since v0.21.0 the cadence lives in
+# organizations.settings.intel_schedule (Threat Intel -> Schedule in the
+# console) and `veyrs intel-due` decides which feeds have actually reached
+# their interval. This unit only decides how often that question is asked, so
+# the answer can change without anybody editing a systemd file over SSH.
+#
+# EVERY MINUTE since 0.59.0, and still not a schedule. Each minute the script
+# runs a refresh asked for in the console (if one is queued) and otherwise
+# exits at once; the hourly work runs when `veyrs intel-refresh hourly-due`
+# says the last tick started 55+ minutes ago. Installations therefore keep
+# their own minute of the hour, which is what the old RandomizedDelaySec was
+# for: NVD rate-limits per source address. A host still on the hourly unit
+# keeps working; a console refresh just waits for its next hour.
+OnCalendar=minutely
+# A host that was off still needs to catch up on the feeds that fell due.
+Persistent=true
+
+[Install]
+WantedBy=timers.target
