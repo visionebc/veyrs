@@ -1,0 +1,32 @@
+[
+  {
+    "ghsa_id": "GHSA-aaaa-bbbb-0001",
+    "cve_id": "CVE-2099-1001",
+    "url": "https://api.github.com/advisories/GHSA-aaaa-bbbb-0001",
+    "html_url": "https://github.com/advisories/GHSA-aaaa-bbbb-0001",
+    "summary": "Remote code execution in examplelib template rendering",
+    "description": "examplelib before 2.4.1 evaluates untrusted template expressions.",
+    "type": "reviewed",
+    "severity": "critical",
+    "source_code_location": "https://github.com/example/examplelib",
+    "identifiers": [{"value": "GHSA-aaaa-bbbb-0001", "type": "GHSA"}, {"value": "CVE-2099-1001", "type": "CVE"}],
+    "references": ["https://github.com/example/examplelib/security/advisories/GHSA-aaaa-bbbb-0001"],
+    "published_at": "2099-01-10T12:00:00Z",
+    "updated_at": "2099-01-12T08:30:00Z",
+    "github_reviewed_at": "2099-01-10T12:00:00Z",
+    "nvd_published_at": "2099-01-09T18:00:00Z",
+    "withdrawn_at": null,
+    "vulnerabilities": [
+      {"package": {"ecosystem": "pip", "name": "examplelib"},
+       "vulnerable_version_range": "< 2.4.1",
+       "first_patched_version": "2.4.1",
+       "vulnerable_functions": []}
+    ],
+    "cvss_severities": {
+      "cvss_v3": {"vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H", "score": 9.8},
+      "cvss_v4": {"vector_string": null, "score": 0.0}
+    },
+    "cwes": [{"cwe_id": "CWE-94", "name": "Improper Control of Generation of Code"}],
+    "epss": [{"percentage": 0.4, "percentile": 0.97}]
+  }
+]

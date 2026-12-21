@@ -1,0 +1,82 @@
+/* VEYRS Console -- SOAR module. Tokens only (console.css); radii on the
+   3/5/8 scale through --radius-*. Everything here is prefixed `soar-`. */
+
+/* ── Editor layout: palette | canvas | properties ────────────────────── */
+.soar-editor { display: grid; gap: 14px; grid-template-columns: 210px minmax(0, 1fr) 320px; align-items: start; }
+@media (max-width: 1180px) { .soar-editor { grid-template-columns: minmax(0, 1fr); } }
+.soar-palette h2, .soar-props h2 { margin: 0 0 10px; font-size: 14px; }
+.soar-pal-group { margin: 0 0 12px; }
+.soar-pal-h { margin: 0 0 6px; }
+.soar-pal-item {
+  display: block; width: 100%; margin: 0 0 4px; padding: 6px 8px; text-align: left; cursor: pointer;
+  font: inherit; font-size: 12.5px; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+}
+.soar-pal-item:hover { border-color: var(--border-strong); background: var(--surface-2); }
+.soar-pal-item:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+.soar-pal-item:disabled { opacity: .55; cursor: default; }
+.soar-stage { min-width: 0; }
+.soar-scroll { overflow: auto; max-height: 70vh; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); }
+.soar-props { max-height: 78vh; overflow-y: auto; }
+.soar-props .field { margin-bottom: 10px; }
+.soar-check { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; }
+.soar-json { min-height: 70px; font-family: var(--font-mono); font-size: 12px; }
+.soar-json-tall { min-height: 180px; }
+.soar-edges-list { list-style: none; margin: 0; padding: 0; font-size: 12.5px; }
+.soar-edges-list li { display: flex; gap: 6px; align-items: baseline; padding: 3px 0; }
+
+/* ── SVG graph ───────────────────────────────────────────────────────── */
+.soar-canvas { display: block; touch-action: none; user-select: none; }
+.soar-edges { pointer-events: none; }
+.soar-nodes { pointer-events: auto; }
+.soar-edge { fill: none; stroke: var(--text-muted); stroke-width: 1.6; }
+.soar-edge-err { stroke: var(--veyrs-danger); stroke-dasharray: 5 4; }
+.soar-arrowhead { fill: var(--text-muted); }
+.soar-edge-label { fill: var(--text-secondary); font-size: 11px; font-family: var(--font-mono); }
+.soar-drag-line { stroke: var(--primary); stroke-width: 2; stroke-dasharray: 4 3; }
+.soar-node { cursor: grab; }
+.soar-node:focus-visible { outline: none; }
+.soar-node:focus-visible .soar-node-box { stroke: var(--primary); stroke-width: 2.5; }
+.soar-node-box { fill: var(--surface); stroke: var(--border-strong); stroke-width: 1.2; }
+.soar-node-band { fill: var(--text-muted); }
+.soar-node-title { fill: var(--text); font-size: 13px; font-weight: 600; }
+.soar-node-type { fill: var(--text-secondary); font-size: 11px; font-family: var(--font-mono); }
+.soar-node-start { fill: var(--gold); font-size: 10px; font-weight: 700; text-transform: uppercase; }
+.soar-port { fill: var(--surface); stroke: var(--primary); stroke-width: 1.5; cursor: crosshair; }
+.soar-port:hover { fill: var(--primary); }
+.soar-port-err { stroke: var(--veyrs-danger); }
+.soar-sel .soar-node-box { stroke: var(--primary); stroke-width: 2.5; }
+.soar-err .soar-node-box { stroke: var(--veyrs-danger); stroke-width: 2.5; }
+
+/* Step classes: the band at the left of a node and the class pill. */
+.soar-c-read-only .soar-node-band { fill: var(--veyrs-info); }
+.soar-c-analytical .soar-node-band { fill: var(--text-muted); }
+.soar-c-recommendation .soar-node-band { fill: var(--gold); }
+.soar-c-authorized-automated .soar-node-band { fill: var(--veyrs-success); }
+.soar-c-requires-approval .soar-node-band { fill: var(--veyrs-danger); }
+.soar-cls { font-size: 11px; }
+.soar-cls.soar-c-read-only { color: var(--veyrs-info); border-color: color-mix(in srgb, var(--veyrs-info) 30%, transparent); }
+.soar-cls.soar-c-analytical { color: var(--text-secondary); border-color: var(--border); }
+.soar-cls.soar-c-recommendation { color: var(--gold); border-color: color-mix(in srgb, var(--gold) 35%, transparent); }
+.soar-cls.soar-c-authorized-automated { color: var(--veyrs-success); border-color: color-mix(in srgb, var(--veyrs-success) 30%, transparent); }
+.soar-cls.soar-c-requires-approval { color: var(--veyrs-danger); border-color: color-mix(in srgb, var(--veyrs-danger) 30%, transparent); }
+
+/* Run view: per-step status on the read-only graph. */
+.soar-st-succeeded .soar-node-box { fill: color-mix(in srgb, var(--veyrs-remediated) 14%, var(--surface)); stroke: var(--veyrs-remediated); }
+.soar-st-failed .soar-node-box, .soar-st-refused .soar-node-box { fill: color-mix(in srgb, var(--veyrs-critical) 14%, var(--surface)); stroke: var(--veyrs-critical); }
+.soar-st-waiting .soar-node-box, .soar-st-retrying .soar-node-box { fill: color-mix(in srgb, var(--veyrs-warning) 14%, var(--surface)); stroke: var(--veyrs-warning); }
+.soar-st-running .soar-node-box { stroke: var(--veyrs-info); }
+.soar-st-skipped .soar-node-box { stroke-dasharray: 4 3; }
+
+/* ── Validation, banners, detail blocks ──────────────────────────────── */
+.soar-ok { color: var(--veyrs-success); margin: 8px 0 0; }
+.soar-errs, .soar-warns { margin: 8px 0 0; padding-left: 18px; font-size: 12.5px; }
+.soar-errs { color: var(--veyrs-danger); }
+.soar-warns { color: var(--veyrs-warning); }
+.soar-kill { border-color: var(--veyrs-danger); background: color-mix(in srgb, var(--veyrs-danger) 8%, var(--surface)); margin-bottom: 14px; }
+.soar-trunc { display: inline-block; max-width: 40ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+.soar-io > summary { cursor: pointer; font-size: 12px; color: var(--text-secondary); }
+.soar-pre {
+  max-height: 40vh; overflow: auto; margin: 6px 0 0; padding: 8px 10px; white-space: pre-wrap; word-break: break-word;
+  background: var(--surface-2); color: var(--text); border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 12px;
+}

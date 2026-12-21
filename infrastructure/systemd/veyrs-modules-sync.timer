@@ -1,0 +1,14 @@
+[Unit]
+Description=VEYRS module units reconciler, every 60 seconds
+Documentation=file:///opt/veyrs/docs/functional/modules.md
+
+[Timer]
+# A module switched in the console reaches every node's units within about a
+# minute (plus the 30 s switch cache). When nothing changed each tick runs a
+# few read-only is-enabled/is-active queries.
+OnBootSec=30s
+OnUnitActiveSec=60s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

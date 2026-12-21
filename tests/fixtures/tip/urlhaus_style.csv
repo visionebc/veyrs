@@ -1,0 +1,8 @@
+################################################################
+# Example URL block list (abuse.ch CSV layout, test data)      #
+# Last updated: 2026-11-28 10:00:00 (UTC)                      #
+################################################################
+# id,dateadded,url,url_status,last_online,threat,tags,urlhaus_link,reporter
+"1","2026-11-28 09:00:00","http://bad-one.example/payload.exe","online","2026-11-28 09:30:00","malware_download","exe,loader","https://lists.example/1","tester"
+"2","2026-11-28 09:05:00","http://198.51.100.23:8080/bins/x86","online","2026-11-28 09:35:00","malware_download","elf","https://lists.example/2","tester"
+"3","2026-11-28 09:10:00","not a url at all","offline","","malware_download","","https://lists.example/3","tester"

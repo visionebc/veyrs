@@ -1,0 +1,7 @@
+[
+ {"AssessmentStartTime": "2026-11-29T10:00:00Z", "Provider": "azure", "CheckID": "storage_secure_transfer_required_is_enabled",
+  "CheckTitle": "Ensure that 'Secure transfer required' is set to 'Enabled'", "Status": "FAIL", "StatusExtended": "Storage account acmestore does not enforce HTTPS.",
+  "Severity": "medium", "ServiceName": "storage", "ResourceId": "/subscriptions/00000000-0000-4000-8000-000000000000/resourceGroups/rg/providers/Microsoft.Storage/storageAccounts/acmestore",
+  "ResourceName": "acmestore", "ResourceType": "Microsoft.Storage/storageAccounts", "AccountId": "00000000-0000-4000-8000-000000000000", "Region": "westeurope",
+  "ResourceTags": {"env": "prod"}, "Remediation": "Enable secure transfer."}
+]
