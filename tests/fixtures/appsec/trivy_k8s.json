@@ -1,0 +1,20 @@
+{"ClusterName": "prod-cluster", "Resources": [
+ {"Namespace": "shop", "Kind": "Deployment", "Name": "web",
+  "Results": [
+   {"Target": "registry.example.com/shop/web:1.4 (debian 12.1)", "Class": "os-pkgs", "Type": "debian",
+    "Vulnerabilities": [{"VulnerabilityID": "CVE-2023-4911", "PkgName": "libc6", "InstalledVersion": "2.36-9", "FixedVersion": "2.36-9+deb12u3",
+                         "Severity": "HIGH", "Title": "glibc: buffer overflow in ld.so", "CweIDs": ["CWE-122"],
+                         "CVSS": {"nvd": {"V3Score": 7.8, "V3Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"}}}]},
+   {"Target": "Deployment/web", "Class": "config", "Type": "kubernetes",
+    "Misconfigurations": [{"ID": "KSV017", "AVDID": "AVD-KSV-0017", "Title": "Privileged container", "Severity": "HIGH",
+                           "Description": "Privileged containers share namespaces with the host.", "Resolution": "Change 'containers[].securityContext.privileged' to 'false'.",
+                           "Message": "Container 'web' should set 'securityContext.privileged' to false", "CauseMetadata": {"StartLine": 30}}]}]},
+ {"Namespace": "billing", "Kind": "Deployment", "Name": "api",
+  "Results": [
+   {"Target": "registry.example.com/billing/api:2.0 (debian 12.1)", "Class": "os-pkgs", "Type": "debian",
+    "Vulnerabilities": [{"VulnerabilityID": "CVE-2023-4911", "PkgName": "libc6", "InstalledVersion": "2.36-9", "Severity": "HIGH", "Title": "glibc: buffer overflow in ld.so"}]},
+   {"Target": "/app/.env", "Class": "secret",
+    "Secrets": [{"RuleID": "generic-api-key", "Category": "Generic", "Severity": "HIGH", "Title": "Generic API Key", "StartLine": 4, "EndLine": 4,
+                 "Match": "API_KEY=********************"}]}]},
+ {"Namespace": "", "Kind": "ClusterRole", "Name": "too-wide", "Results": []}
+]}

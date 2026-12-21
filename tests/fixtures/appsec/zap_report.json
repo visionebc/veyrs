@@ -1,0 +1,8 @@
+{"@programName": "ZAP", "@version": "2.15.0", "site": [{"@name": "https://app.example.com", "@host": "app.example.com", "@port": "443", "@ssl": "true", "alerts": [
+ {"pluginid": "10038", "alert": "Content Security Policy (CSP) Header Not Set", "riskcode": "2", "confidence": "3", "riskdesc": "Medium (High)",
+  "desc": "<p>Content Security Policy (CSP) is an added layer of security.</p>",
+  "instances": [{"uri": "https://app.example.com/login", "method": "GET"}, {"uri": "https://app.example.com/account", "method": "GET"}],
+  "solution": "<p>Ensure the web server sets the Content-Security-Policy header.</p>", "cweid": "693", "wascid": "15"},
+ {"pluginid": "40018", "alert": "SQL Injection", "riskcode": "3", "confidence": "2", "desc": "<p>SQL injection may be possible.</p>",
+  "instances": [{"uri": "https://app.example.com/search?q=1", "method": "GET", "param": "q", "attack": "1' OR '1'='1"}],
+  "solution": "<p>Use parameterised queries.</p>", "cweid": "89", "wascid": "19"}]}]}

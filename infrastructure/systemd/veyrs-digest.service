@@ -1,0 +1,48 @@
+[Unit]
+Description=VEYRS daily digest tick
+Documentation=file:/opt/veyrs/scripts/send-digest.sh
+After=network-online.target veyrs-api.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/veyrs/scripts/send-digest.sh
+# Bounded on purpose, unlike veyrs-intel-sync: this reads a handful of counts
+# per recipient and hands them to SMTP. A digest run that has not finished in
+# ten minutes is stuck on a transport, and the notification rows it already
+# wrote are retried by the next tick -- nothing is lost by killing it.
+TimeoutStartSec=600
+# The service account, like veyrs-api (SEC-05): the script renders and mails the digest,
+# and a parser or dependency flaw must land as `veyrs`, not root. It sources
+# .env (0640 root:veyrs) and touches the database and the network only.
+User=veyrs
+Group=veyrs
+OOMPolicy=continue
+WorkingDirectory=/opt/veyrs/backend
+Nice=10
+IOSchedulingClass=idle
+
+# --- hardening, as veyrs-api.service. It reads and writes the database, reaches
+# the network, and needs nothing on disk but its own tree.
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+# Must exist at start (226/NAMESPACE otherwise); git keeps it via var/.gitkeep.
+ReadWritePaths=/opt/veyrs/var
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

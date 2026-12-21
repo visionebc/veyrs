@@ -1,0 +1,183 @@
+{
+ "spdxVersion": "SPDX-2.2",
+ "dataLicense": "CC0-1.0",
+ "SPDXID": "SPDXRef-DOCUMENT",
+ "name": "shop-web",
+ "documentNamespace": "https://example.com/spdx/shop-web-2.2",
+ "creationInfo": {
+  "created": "2026-11-01T10:00:00Z",
+  "creators": [
+   "Tool: sbom-tool-2.0",
+   "Organization: Example"
+  ]
+ },
+ "packages": [
+  {
+   "SPDXID": "SPDXRef-Package-shop-web",
+   "name": "shop-web",
+   "versionInfo": "1.0.0",
+   "downloadLocation": "NOASSERTION",
+   "licenseConcluded": "NOASSERTION",
+   "licenseDeclared": "NOASSERTION"
+  },
+  {
+   "SPDXID": "SPDXRef-Package-express",
+   "name": "express",
+   "versionInfo": "4.17.1",
+   "downloadLocation": "NOASSERTION",
+   "licenseConcluded": "MIT",
+   "licenseDeclared": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceType": "purl",
+     "referenceLocator": "pkg:npm/express@4.17.1"
+    }
+   ],
+   "supplier": "Organization: Example Supplier",
+   "checksums": [
+    {
+     "algorithm": "SHA256",
+     "checksumValue": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+   ]
+  },
+  {
+   "SPDXID": "SPDXRef-Package-qs",
+   "name": "qs",
+   "versionInfo": "6.5.2",
+   "downloadLocation": "NOASSERTION",
+   "licenseConcluded": "BSD-3-Clause",
+   "licenseDeclared": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceType": "purl",
+     "referenceLocator": "pkg:npm/qs@6.5.2"
+    }
+   ]
+  },
+  {
+   "SPDXID": "SPDXRef-Package-lodash",
+   "name": "lodash",
+   "versionInfo": "4.17.20",
+   "downloadLocation": "NOASSERTION",
+   "licenseConcluded": "MIT OR GPL-3.0-only",
+   "licenseDeclared": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceType": "purl",
+     "referenceLocator": "pkg:npm/lodash@4.17.20"
+    }
+   ]
+  },
+  {
+   "SPDXID": "SPDXRef-Package-internal-utils",
+   "name": "internal-utils",
+   "versionInfo": "99.0.0",
+   "downloadLocation": "NOASSERTION",
+   "licenseConcluded": "LicenseRef-Proprietary",
+   "licenseDeclared": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceType": "purl",
+     "referenceLocator": "pkg:npm/%40acme/internal-utils@99.0.0"
+    }
+   ]
+  },
+  {
+   "SPDXID": "SPDXRef-Package-netlib",
+   "name": "netlib",
+   "versionInfo": "1.0.0",
+   "downloadLocation": "NOASSERTION",
+   "licenseConcluded": "AGPL-3.0-only",
+   "licenseDeclared": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceType": "purl",
+     "referenceLocator": "pkg:npm/netlib@1.0.0"
+    }
+   ]
+  },
+  {
+   "SPDXID": "SPDXRef-Package-requests",
+   "name": "requests",
+   "versionInfo": "2.19.0",
+   "downloadLocation": "NOASSERTION",
+   "licenseConcluded": "Apache-2.0",
+   "licenseDeclared": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceType": "purl",
+     "referenceLocator": "pkg:pypi/requests@2.19.0"
+    }
+   ]
+  },
+  {
+   "SPDXID": "SPDXRef-Package-log4j-core",
+   "name": "log4j-core",
+   "versionInfo": "2.14.1",
+   "downloadLocation": "NOASSERTION",
+   "licenseConcluded": "Apache-2.0",
+   "licenseDeclared": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceType": "purl",
+     "referenceLocator": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1"
+    },
+    {
+     "referenceCategory": "SECURITY",
+     "referenceType": "cpe23Type",
+     "referenceLocator": "cpe:2.3:a:apache:log4j:2.14.1:*:*:*:*:*:*:*"
+    }
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "spdxElementId": "SPDXRef-DOCUMENT",
+   "relationshipType": "DESCRIBES",
+   "relatedSpdxElement": "SPDXRef-Package-shop-web"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-shop-web",
+   "relationshipType": "DEPENDS_ON",
+   "relatedSpdxElement": "SPDXRef-Package-express"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-shop-web",
+   "relationshipType": "DEPENDS_ON",
+   "relatedSpdxElement": "SPDXRef-Package-lodash"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-shop-web",
+   "relationshipType": "DEPENDS_ON",
+   "relatedSpdxElement": "SPDXRef-Package-internal-utils"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-shop-web",
+   "relationshipType": "DEPENDS_ON",
+   "relatedSpdxElement": "SPDXRef-Package-netlib"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-shop-web",
+   "relationshipType": "DEPENDS_ON",
+   "relatedSpdxElement": "SPDXRef-Package-requests"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-shop-web",
+   "relationshipType": "DEPENDS_ON",
+   "relatedSpdxElement": "SPDXRef-Package-log4j-core"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-qs",
+   "relationshipType": "DEPENDENCY_OF",
+   "relatedSpdxElement": "SPDXRef-Package-express"
+  }
+ ]
+}

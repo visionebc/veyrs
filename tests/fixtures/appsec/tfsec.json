@@ -1,0 +1,10 @@
+{"results": [
+ {"rule_id": "AVD-AWS-0086", "long_id": "aws-s3-block-public-acls", "rule_description": "S3 Access block should block public ACL",
+  "rule_provider": "aws", "rule_service": "s3", "impact": "PUT calls with public ACLs specified can make objects public",
+  "resolution": "Enable blocking any PUT calls with a public ACL specified",
+  "links": ["https://aquasecurity.github.io/tfsec/latest/checks/aws/s3/block-public-acls/"],
+  "description": "No public access block so not blocking public acls", "severity": "HIGH", "warning": false, "status": 0,
+  "resource": "aws_s3_bucket.assets", "location": {"filename": "infra/s3.tf", "start_line": 1, "end_line": 5}},
+ {"rule_id": "AVD-AWS-0089", "long_id": "aws-s3-enable-bucket-logging", "rule_description": "S3 bucket logging",
+  "severity": "MEDIUM", "status": 1, "resource": "aws_s3_bucket.logs", "location": {"filename": "infra/s3.tf", "start_line": 9, "end_line": 12}}
+]}

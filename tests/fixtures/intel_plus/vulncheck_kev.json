@@ -1,0 +1,14 @@
+{"_benchmark": 0.01,
+ "_meta": {"timestamp": "2099-02-10T00:00:00Z", "index": "vulncheck-kev", "limit": 2000,
+           "total_documents": 1, "sort": "date_added", "page": 1, "total_pages": 1,
+           "max_pages": 1, "first_item": 1, "last_item": 1},
+ "data": [
+   {"vendorProject": "Example", "product": "Kernel",
+    "shortDescription": "Example Kernel local privilege escalation.",
+    "vulnerabilityName": "Example Kernel Privilege Escalation",
+    "required_action": "Apply updates.", "knownRansomwareCampaignUse": "Known",
+    "cve": ["CVE-2099-1002"],
+    "vulncheck_xdb": [{"xdb_id": "x1", "xdb_url": "https://vulncheck.com/xdb/x1"}],
+    "vulncheck_reported_exploitation": [{"url": "https://example.com/report", "date_added": "2099-02-05T00:00:00Z"}],
+    "date_added": "2099-02-06T00:00:00Z", "_timestamp": "2099-02-06T00:00:00Z"}
+ ]}

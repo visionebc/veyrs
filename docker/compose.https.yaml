@@ -1,0 +1,17 @@
+# compose.https.yaml — publish the console's HTTPS port on the host (0.57.0).
+#
+# NOT listed in VEYRS_COMPOSE_OVERLAYS: veyrs-docker.sh and veyrs-setup.sh add
+# it by themselves whenever VEYRS_HTTPS_BIND is set in .env, so the setting and
+# the published port cannot drift apart. It is an overlay, not a line in
+# compose.yaml, because a port in the base file would be published on every
+# install -- and an update that suddenly claims 443 or 8443 on a host where
+# something already listens there fails to start the console at all.
+#
+# Inside the container nginx listens on 8443 (uid 101 cannot bind 443), and only
+# while a web certificate is installed (Settings -> Web certificate). Set it
+# from the console (Publish HTTPS on that page, via veyrs-docker-updater) or by
+# hand:   VEYRS_HTTPS_BIND=0.0.0.0:443   then   veyrs-docker up
+services:
+  console:
+    ports:
+      - "${VEYRS_HTTPS_BIND:?VEYRS_HTTPS_BIND is empty - compose.https.yaml is added only when it is set}:8443"
