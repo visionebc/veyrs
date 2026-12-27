@@ -1,0 +1,14 @@
+[Unit]
+Description=VEYRS module jobs, every 60 seconds
+Documentation=file:///opt/veyrs/docs/functional/modules.md
+
+[Timer]
+# A TICK, not a schedule: each job's interval lives in its module's JobSpec and
+# `jobs run-due` decides what is due from job_state. A tick with nothing due
+# reads one small table and exits; a disabled module's jobs are never looked at.
+OnBootSec=45s
+OnUnitActiveSec=60s
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

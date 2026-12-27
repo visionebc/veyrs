@@ -1,0 +1,17 @@
+{
+  "paging": {"pageIndex": 1, "pageSize": 100, "total": 2},
+  "hotspots": [
+    {"key": "AYx-hotspot-0001", "component": "acme-web:src/main/java/com/acme/Crypto.java",
+     "project": "acme-web", "securityCategory": "weak-cryptography",
+     "vulnerabilityProbability": "MEDIUM", "status": "TO_REVIEW", "line": 18,
+     "message": "Make sure this weak hash algorithm is not used in a sensitive context here.",
+     "ruleKey": "java:S4790"},
+    {"key": "AYx-hotspot-0002", "component": "acme-web:src/main/java/com/acme/Other.java",
+     "project": "acme-web", "securityCategory": "others", "vulnerabilityProbability": "LOW",
+     "status": "REVIEWED", "resolution": "SAFE", "line": 2, "message": "Reviewed.",
+     "ruleKey": "java:S2245"}
+  ],
+  "components": [
+    {"key": "acme-web:src/main/java/com/acme/Crypto.java", "path": "src/main/java/com/acme/Crypto.java"}
+  ]
+}

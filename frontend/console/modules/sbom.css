@@ -1,0 +1,16 @@
+/* VEYRS Console -- SBOM module.
+   Tokens only (console.css / veyrs-tokens.css); no colour literals, radii on
+   the brand scale through --radius-*. Everything here is prefixed `sbom-`. */
+
+/* License risk classes: neutral for the safe end, status hues for the rest. */
+.sbom-lic-permissive { background: var(--surface-2); color: var(--text-secondary); }
+.sbom-lic-weak_copyleft { background: var(--surface-2); color: var(--text); }
+.sbom-lic-strong_copyleft { background: var(--veyrs-warning); color: var(--surface); }
+.sbom-lic-network_copyleft { background: var(--veyrs-danger); color: var(--surface); }
+.sbom-lic-unknown { background: var(--surface-2); color: var(--text-secondary); border: 1px dashed var(--border-strong); }
+
+/* Dependency chains under an inherited vulnerability. */
+.sbom-chain { margin: 4px 0 0; padding-left: 18px; }
+.sbom-chain > li { margin: 2px 0; overflow-wrap: anywhere; }
+
+.sbom-policy { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 6px; }

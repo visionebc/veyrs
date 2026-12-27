@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<OWASPZAPReport programName="ZAP" version="2.15.0" generated="Sun, 29 Nov 2026 10:00:00">
+  <site name="https://app.example.com" host="app.example.com" port="443" ssl="true">
+    <alerts>
+      <alertitem>
+        <pluginid>10038</pluginid>
+        <alertRef>10038-1</alertRef>
+        <alert>Content Security Policy (CSP) Header Not Set</alert>
+        <name>Content Security Policy (CSP) Header Not Set</name>
+        <riskcode>2</riskcode>
+        <confidence>3</confidence>
+        <riskdesc>Medium (High)</riskdesc>
+        <desc>&lt;p&gt;Content Security Policy (CSP) is an added layer of security.&lt;/p&gt;</desc>
+        <instances>
+          <instance><uri>https://app.example.com/login</uri><method>GET</method><param></param><attack></attack><evidence></evidence></instance>
+          <instance><uri>https://app.example.com/account</uri><method>GET</method></instance>
+        </instances>
+        <count>2</count>
+        <solution>&lt;p&gt;Ensure the web server sets the Content-Security-Policy header.&lt;/p&gt;</solution>
+        <cweid>693</cweid>
+        <wascid>15</wascid>
+        <sourceid>3</sourceid>
+      </alertitem>
+      <alertitem>
+        <pluginid>40018</pluginid>
+        <alert>SQL Injection</alert>
+        <riskcode>3</riskcode>
+        <confidence>2</confidence>
+        <desc>&lt;p&gt;SQL injection may be possible.&lt;/p&gt;</desc>
+        <instances>
+          <instance><uri>https://app.example.com/search?q=1</uri><method>GET</method><param>q</param><attack>1' OR '1'='1</attack></instance>
+        </instances>
+        <solution>&lt;p&gt;Use parameterised queries.&lt;/p&gt;</solution>
+        <cweid>89</cweid>
+        <wascid>19</wascid>
+      </alertitem>
+    </alerts>
+  </site>
+</OWASPZAPReport>

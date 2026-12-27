@@ -1,0 +1,33 @@
+/* VEYRS Console -- Intelligence+ module (intel_plus).
+   Tokens only (console.css / veyrs-tokens.css); no colour literals, radii on
+   the brand scale through --radius-*. Everything here is prefixed `ip-`. */
+
+/* ── Milestone strip and score tiles ─────────────────────────────────── */
+.ip-milestones { margin-top: 12px; }
+.ip-value { font-size: 18px; }
+
+/* ── Exploitability timeline (ordered steps, equal spacing) ──────────── */
+.ip-steps { list-style: none; margin: 16px 0 0; padding: 0 0 6px; display: grid; grid-auto-flow: column;
+  grid-auto-columns: minmax(140px, 1fr); overflow-x: auto; scrollbar-width: thin; }
+.ip-step { position: relative; min-width: 0; padding: 40px 14px 0 0; display: flex; flex-direction: column;
+  gap: 2px; overflow-wrap: anywhere; }
+.ip-step::before { content: ''; position: absolute; top: 23px; left: 0; right: 0; height: 2px; background: var(--border-strong); }
+.ip-step:last-child::before { display: none; }
+.ip-step-dot { position: absolute; top: 18px; left: 0; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--veyrs-info); }
+.ip-lane-exploit .ip-step-dot { background: var(--veyrs-danger); }
+.ip-lane-epss .ip-step-dot { background: var(--veyrs-warning); }
+.ip-lane-fix .ip-step-dot { background: var(--veyrs-success); }
+.ip-lane-finding .ip-step-dot { background: var(--primary); }
+.ip-milestone .ip-step-dot { outline: 2px solid var(--text-secondary); outline-offset: 2px; }
+.ip-gap { position: absolute; top: 0; left: 50%; transform: translateX(-50%); line-height: 16px;
+  font-size: 11px; color: var(--text-secondary); white-space: nowrap; }
+.ip-step-label { font-size: 13px; font-weight: 600; }
+.ip-step-value { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ── Factor effect bars ──────────────────────────────────────────────── */
+.ip-bar { display: inline-block; width: 90px; height: 8px; vertical-align: middle;
+  border-radius: var(--radius-sm); overflow: hidden; }
+.ip-bar-track { fill: var(--surface-2); }
+.ip-bar-fill { fill: var(--veyrs-high); }
+.ip-bar-neg { fill: var(--veyrs-success); }

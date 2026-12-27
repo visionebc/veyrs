@@ -1,0 +1,23 @@
+{
+  "version": "1.2",
+  "meta": {"application": "Dependency-Track", "version": "4.11.0", "timestamp": "2026-11-29T10:00:00Z", "baseUrl": "https://dtrack.example.com"},
+  "project": {"uuid": "3b1d0c3a-0000-4000-8000-000000000001", "name": "acme-web", "version": "2.4.1"},
+  "findings": [
+    {"component": {"uuid": "c0000000-0000-4000-8000-000000000001", "name": "jackson-databind", "group": "com.fasterxml.jackson.core",
+                   "version": "2.9.8", "purl": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.9.8", "project": "3b1d0c3a-0000-4000-8000-000000000001"},
+     "vulnerability": {"uuid": "d0000000-0000-4000-8000-000000000001", "source": "NVD", "vulnId": "CVE-2019-12384",
+                       "title": "Polymorphic typing issue", "severity": "MEDIUM", "severityRank": 2,
+                       "cweId": 502, "cweName": "Deserialization of Untrusted Data", "cwes": [{"cweId": 502, "name": "Deserialization of Untrusted Data"}],
+                       "cvssV3BaseScore": 5.9, "cvssV3Vector": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+                       "description": "A polymorphic typing issue.", "recommendation": "Upgrade to 2.9.10",
+                       "aliases": [{"cveId": "CVE-2019-12384", "ghsaId": "GHSA-mxxr-jv3x-6pgc"}]},
+     "analysis": {"state": "NOT_SET", "isSuppressed": false}, "attribution": {"analyzerIdentity": "INTERNAL_ANALYZER"}},
+    {"component": {"uuid": "c0000000-0000-4000-8000-000000000002", "name": "lodash", "version": "4.17.15", "purl": "pkg:npm/lodash@4.17.15"},
+     "vulnerability": {"uuid": "d0000000-0000-4000-8000-000000000002", "source": "GITHUB", "vulnId": "GHSA-p6mc-m468-83gw",
+                       "title": "Prototype pollution", "severity": "HIGH", "cwes": [{"cweId": 1321}], "aliases": [{"cveId": "CVE-2020-8203"}]},
+     "analysis": {"state": "NOT_SET", "isSuppressed": false}},
+    {"component": {"uuid": "c0000000-0000-4000-8000-000000000003", "name": "minimist", "version": "1.2.0", "purl": "pkg:npm/minimist@1.2.0"},
+     "vulnerability": {"uuid": "d0000000-0000-4000-8000-000000000003", "source": "NVD", "vulnId": "CVE-2021-44906", "severity": "CRITICAL"},
+     "analysis": {"state": "FALSE_POSITIVE", "isSuppressed": true}}
+  ]
+}

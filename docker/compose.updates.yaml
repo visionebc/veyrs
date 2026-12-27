@@ -1,0 +1,16 @@
+# compose.updates.yaml — console updates on a Docker install (0.56.0).
+#
+# Added to VEYRS_COMPOSE_OVERLAYS by veyrs-setup.sh, which also creates the host
+# directory (owned by the api's uid 10001) and installs veyrs-docker-updater.path.
+# The api gets a spool, an upload area and the updater's status files -- and
+# nothing else: no Docker socket, no root. The host's root updater verifies what
+# lands here with the INSTALLED release key before it touches anything
+# (scripts/veyrs-docker-updater.sh).
+services:
+  api:
+    environment:
+      VEYRS_UPDATE_SPOOL: /var/lib/veyrs-updates/requests
+      VEYRS_UPDATE_STATUS_DIR: /var/lib/veyrs-updates/status
+      VEYRS_UPDATE_UPLOAD_DIR: /var/lib/veyrs-updates/uploads
+    volumes:
+      - ${VEYRS_UPDATES_DIR:-/opt/veyrs-docker/updates}:/var/lib/veyrs-updates

@@ -1,0 +1,52 @@
+[Unit]
+Description=VEYRS intelligence feed sync (NVD + EPSS + KEV + CWE)
+Documentation=file:/opt/veyrs/scripts/sync-intel.sh
+After=network-online.target veyrs-api.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/veyrs/scripts/sync-intel.sh
+# NVD is rate-limited to 5 requests / 30 s without an API key, so a day with a
+# large lastModified delta legitimately takes hours. A timeout here would kill
+# a healthy run mid-corpus; the feed's own retry/backoff is the real guard.
+TimeoutStartSec=infinity
+# The service account, like veyrs-api (SEC-05): the script parses NVD, EPSS, KEV, CWE and intel-source feeds from the internet every minute,
+# and a parser or dependency flaw must land as `veyrs`, not root. It sources
+# .env (0640 root:veyrs) and touches the database and the network only.
+User=veyrs
+Group=veyrs
+# systemd defaults OOMPolicy to `stop`: when the kernel OOM-kills ANY process in
+# this unit's cgroup, systemd SIGTERMs the rest of it. That is how an EPSS
+# blow-up killed the wrapper shell mid-loop and `sync-kev` never ran for three
+# nights (2026-08-14..16) -- a stale EPSS is a degraded signal, a stale KEV is a
+# missed emergency, and the script's per-feed isolation was silently overridden.
+OOMPolicy=continue
+WorkingDirectory=/opt/veyrs/backend
+Nice=10
+IOSchedulingClass=idle
+
+# --- hardening, as veyrs-api.service. It reads and writes the database, reaches
+# the network, and needs nothing on disk but its own tree.
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+# Must exist at start (226/NAMESPACE otherwise); git keeps it via var/.gitkeep.
+ReadWritePaths=/opt/veyrs/var
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,43 @@
+[Unit]
+Description=VEYRS scanner on this server (idle until the console turns it on)
+Documentation=https://veyrs-app-1.example.com/docs-center/DEPLOYMENT.html
+After=network-online.target veyrs-api.service
+Wants=network-online.target
+
+[Service]
+Type=exec
+User=veyrs
+Group=veyrs
+# No EnvironmentFile: this service gets no database credential, only the agent
+# token the API leaves in var/agent/local.
+Environment=PYTHONUNBUFFERED=1
+Environment=HOME=/opt/veyrs/var/scanner
+Environment=VEYRS_URL=http://127.0.0.1:8000
+Environment=VEYRS_LOCAL_SCANNER_DIR=/opt/veyrs/var/agent/local
+ExecStart=/opt/veyrs/venv/bin/python -B /opt/veyrs/integrations/veyrs-agent/local_scanner.py
+Restart=always
+RestartSec=10
+TimeoutStopSec=60
+# Short of memory, the kernel must end the scan and not an API worker.
+OOMScoreAdjust=500
+
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/opt/veyrs/var/scanner
+InaccessiblePaths=-/opt/veyrs/.env -/opt/veyrs/.env.api
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,48 @@
+{
+ "Controls": [
+  {
+   "id": "4",
+   "version": "cis-1.8",
+   "text": "Worker Node Security Configuration",
+   "node_type": "node",
+   "tests": [
+    {
+     "section": "4.2",
+     "desc": "Kubelet",
+     "results": [
+      {
+       "test_number": "4.2.1",
+       "test_desc": "Ensure that the --anonymous-auth argument is set to false",
+       "audit": "ps -ef | grep kubelet",
+       "status": "FAIL",
+       "scored": true,
+       "remediation": "Set authentication.anonymous.enabled: false",
+       "expected_result": "false",
+       "actual_value": "true"
+      },
+      {
+       "test_number": "4.2.2",
+       "test_desc": "Ensure that the --authorization-mode argument is not set to AlwaysAllow",
+       "status": "PASS",
+       "scored": true,
+       "remediation": ""
+      },
+      {
+       "test_number": "4.2.6",
+       "test_desc": "Ensure that the --make-iptables-util-chains argument is set to true",
+       "status": "WARN",
+       "scored": false,
+       "remediation": "Set makeIPTablesUtilChains: true"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "Totals": {
+  "total_pass": 1,
+  "total_fail": 1,
+  "total_warn": 1,
+  "total_info": 0
+ }
+}

@@ -1,0 +1,27 @@
+{
+  "response": [
+    {"Event": {
+      "id": "4711", "uuid": "5a0e7c2b-3f1d-4e8a-9b6c-0d1e2f3a4b5c", "info": "Phishing wave against test sector",
+      "date": "2026-11-25", "timestamp": "1764000000", "threat_level_id": "2", "published": true,
+      "Tag": [{"name": "tlp:amber"}, {"name": "misp-galaxy:mitre-attack-pattern=\"Phishing - T1566\""},
+              {"name": "type:OSINT"}],
+      "Attribute": [
+        {"uuid": "6b1f8d3c-4a2e-4f9b-8c7d-1e2f3a4b5c6d", "type": "ip-dst", "category": "Network activity",
+         "value": "203.0.113.50", "to_ids": true, "timestamp": "1764000000", "comment": "C2"},
+        {"uuid": "7c2a9e4d-5b3f-4a0c-9d8e-2f3a4b5c6d7e", "type": "domain", "category": "Network activity",
+         "value": "Mail-Login.Example", "to_ids": true, "timestamp": "1764000100",
+         "Tag": [{"name": "tlp:green"}]},
+        {"uuid": "8d3b0f5e-6c4a-4b1d-8e9f-3a4b5c6d7e8f", "type": "md5", "category": "Payload delivery",
+         "value": "0123456789abcdef0123456789abcdef", "to_ids": false, "timestamp": "1764000200"},
+        {"uuid": "9e4c1a6f-7d5b-4c2e-9f0a-4b5c6d7e8f90", "type": "filename|sha256", "category": "Payload delivery",
+         "value": "invoice.exe|1111111111111111111111111111111111111111111111111111111111111111",
+         "to_ids": true, "timestamp": "1764000300"}
+      ],
+      "Object": [
+        {"name": "url", "Attribute": [
+          {"uuid": "af5d2b7a-8e6c-4d3f-8a1b-5c6d7e8f9012", "type": "url", "category": "Network activity",
+           "value": "https://mail-login.example/owa/auth.php", "to_ids": true, "timestamp": "1764000400"}]}
+      ]
+    }}
+  ]
+}

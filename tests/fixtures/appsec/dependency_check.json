@@ -1,0 +1,20 @@
+{
+  "reportSchema": "1.1",
+  "scanInfo": {"engineVersion": "9.0.9"},
+  "projectInfo": {"name": "acme-api", "reportDate": "2026-11-29T10:00:00Z"},
+  "dependencies": [
+    {"isVirtual": false, "fileName": "log4j-core-2.14.1.jar", "filePath": "/build/lib/log4j-core-2.14.1.jar",
+     "sha256": "0000000000000000000000000000000000000000000000000000000000000001",
+     "packages": [{"id": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1", "confidence": "HIGH"}],
+     "vulnerabilityIds": [{"id": "cpe:2.3:a:apache:log4j:2.14.1:*:*:*:*:*:*:*", "confidence": "HIGHEST"}],
+     "vulnerabilities": [
+       {"source": "NVD", "name": "CVE-2021-44228", "severity": "CRITICAL",
+        "cvssv2": {"score": 9.3}, "cvssv3": {"baseScore": 10.0, "attackVector": "NETWORK", "baseSeverity": "CRITICAL"},
+        "cwes": ["CWE-20", "CWE-917"], "description": "JNDI features do not protect against attacker controlled LDAP.",
+        "references": [{"source": "MISC", "url": "https://logging.apache.org/log4j/2.x/security.html"}],
+        "vulnerableSoftware": [{"software": {"id": "cpe:2.3:a:apache:log4j:*:*:*:*:*:*:*:*"}}]}
+     ]},
+    {"isVirtual": false, "fileName": "clean-lib-1.0.jar", "filePath": "/build/lib/clean-lib-1.0.jar",
+     "packages": [{"id": "pkg:maven/com.example/clean-lib@1.0"}]}
+  ]
+}

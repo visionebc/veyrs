@@ -1,0 +1,34 @@
+/* VEYRS Console -- Sentinel module.
+   Tokens only (console.css / veyrs-tokens.css); no colour literals, radii on
+   the brand scale through --radius-*. Everything here is prefixed `sn-`. */
+
+/* Verdict pills: pass / fail / unknown. Unknown is NOT the pass colour: a
+   control that could not be evaluated denies, and must not read as green. */
+.pill.sn-ok { color: var(--veyrs-remediated); border-color: var(--veyrs-remediated); }
+.pill.sn-bad { color: var(--veyrs-critical); border-color: var(--veyrs-critical); }
+.pill.sn-unknown { color: var(--veyrs-warning); border-color: var(--veyrs-warning); border-style: dashed; }
+.sn-neg { color: var(--veyrs-remediated); }
+.sn-warn { color: var(--veyrs-warning); }
+
+/* Metric series against the baseline median (dashed). */
+.sn-chart { width: 260px; max-width: 100%; height: 54px; display: block; }
+.sn-line { fill: none; stroke: var(--primary); stroke-width: 1.6; }
+.sn-base { stroke: var(--text-secondary); stroke-width: 1; stroke-dasharray: 3 3; }
+
+.sn-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.sn-list { margin: 6px 0 0; padding-left: 18px; }
+.sn-list li { margin: 2px 0; }
+.sn-timeline { list-style: none; margin: 0; padding: 0; max-height: 360px; overflow-y: auto; }
+.sn-timeline li { padding: 4px 0; border-bottom: 1px solid var(--border); }
+.sn-controls > summary { cursor: pointer; color: var(--text-secondary); font-weight: 500; }
+.sn-controls > summary:hover { color: var(--text); }
+.sn-ctl { margin: 8px 0; padding-left: 22px; }
+.sn-ctl li { margin: 3px 0; }
+
+.sn-modes { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.sn-mode h3 { margin: 0 0 6px; }
+.sn-mode-on { border-color: var(--primary); }
+.sn-pre {
+  max-height: 40vh; overflow: auto; padding: 8px 10px; border-radius: var(--radius);
+  background: var(--surface-2); font-family: var(--font-mono); font-size: 12px; white-space: pre;
+}
