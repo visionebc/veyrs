@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>ICS advisories</title>
+<item><title>ICSA-99-041-01: Example PLC</title>
+<link>https://www.cisa.gov/news-events/ics-advisories/icsa-99-041-01</link>
+<description>Successful exploitation of CVE-2099-1005 could allow...</description>
+<pubDate>Tue, 10 Feb 2099 12:00:00 +0000</pubDate></item>
+</channel></rss>

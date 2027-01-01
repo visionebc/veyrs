@@ -1,0 +1,12 @@
+[Unit]
+Description=VEYRS audit retention, once a day
+Documentation=file:///opt/veyrs/docs/security/hardening.md
+
+[Timer]
+OnCalendar=daily
+# Every node may run it: a second run finds nothing left to delete.
+RandomizedDelaySec=2h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

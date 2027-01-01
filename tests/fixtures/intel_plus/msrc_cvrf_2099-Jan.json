@@ -1,0 +1,14 @@
+{"DocumentTitle": {"Value": "January 2099 Security Updates"},
+ "DocumentTracking": {"InitialReleaseDate": "2099-01-13T08:00:00Z", "CurrentReleaseDate": "2099-01-20T08:00:00Z"},
+ "Vulnerability": [
+   {"Title": {"Value": "Windows Example Service Elevation of Privilege Vulnerability"},
+    "CVE": "CVE-2099-1006",
+    "Threats": [{"Description": {"Value": "Important"}, "Type": 3},
+                {"Description": {"Value": "Publicly Disclosed:No;Exploited:Yes;Latest Software Release:Exploitation Detected"}, "Type": 1}],
+    "Remediations": [{"Description": {"Value": "5099001"}, "URL": "https://catalog.update.microsoft.com/?q=KB5099001", "Type": 2, "SubType": "Security Update"}],
+    "RevisionHistory": [{"Number": "1.0", "Date": "2099-01-13T08:00:00", "Description": {"Value": "Information published."}}],
+    "CVSSScoreSets": [{"BaseScore": 7.8, "TemporalScore": 7.2, "Vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H"}]},
+   {"Title": {"Value": "Example Spoofing Vulnerability"}, "CVE": "CVE-2099-1007",
+    "Threats": [{"Description": {"Value": "Publicly Disclosed:No;Exploited:No;Latest Software Release:Exploitation Less Likely"}, "Type": 1}],
+    "Remediations": [], "RevisionHistory": [{"Date": "2099-01-13T08:00:00"}], "CVSSScoreSets": []}
+ ]}

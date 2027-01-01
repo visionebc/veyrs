@@ -1,0 +1,410 @@
+{
+ "findings": {
+  "path": "#/findings",
+  "h": 900,
+  "marks": [
+   "form.filters select",
+   ".fg-colhead .fg-c-team",
+   "a|List",
+   ".fg-caret",
+   "input[type=checkbox]",
+   ".xport summary || button|Export"
+  ]
+ },
+ "findings-assign": {
+  "path": "#/findings",
+  "h": 700,
+  "js": "const c=[...document.querySelectorAll('[data-pick]')].slice(0,3); c.forEach(x=>x.click()); await new Promise(r=>setTimeout(r,300)); document.querySelector('[data-bulk=assign]').click(); await new Promise(r=>setTimeout(r,900)); const t=document.querySelector('.modal select[name=team]'); t.value=[...t.options].find(o=>/Web Team/.test(o.text)).value; document.querySelector('.modal input[name=reason]').value='The web shop servers belong to this team.';",
+  "marks": [
+   "select[name=team]",
+   "input[name=reason]",
+   "button|Assign"
+  ]
+ },
+ "findings-item": {
+  "path": "#/findings/{finding}",
+  "h": 1100,
+  "wait": 1,
+  "marks": [
+   "button|Explain",
+   "a|Ticket || button|Create ticket",
+   "#more-menu summary",
+   "#transition",
+   ".stat|VEYRS risk",
+   "h2|Context"
+  ]
+ },
+ "findings-item-fix": {
+  "path": "#/findings/{finding}",
+  "h": 1020,
+  "wait": 1,
+  "marks": [
+   "h2|Fix plan",
+   "h2|History",
+   "h2|Why did this change"
+  ],
+  "js": "const fx=document.querySelector('#fix-plan'); for(const e of [...document.querySelector('#view').children]) if(!e.contains(fx)&&(e.compareDocumentPosition(fx)&4)) e.style.display='none'; for(let e=fx.previousElementSibling;e;e=e.previousElementSibling) e.style.display='none';"
+ },
+ "findings-item-transition": {
+  "path": "#/findings/{finding}",
+  "h": 700,
+  "wait": 1,
+  "js": "document.querySelector('#transition').click(); await new Promise(r=>setTimeout(r,500)); document.querySelector('.modal select[name=state]').value='remediated'; document.querySelector('.modal textarea[name=note]').value='The new version is installed. The server was restarted at 22:15.';",
+  "marks": [
+   "select[name=state]",
+   "textarea[name=note]",
+   "button|Transition"
+  ]
+ },
+ "changes": {
+  "path": "#/changes",
+  "h": 760,
+  "rows": 200,
+  "marks": [
+   "#chg-kind",
+   "th|Finding",
+   "th|Change",
+   "th|Cause",
+   "th|Evidence"
+  ],
+  "js": "const seen={}; document.querySelectorAll('#view tbody tr').forEach(r=>{const c=r.cells[3].textContent.trim(); seen[c]=(seen[c]||0)+1; if(seen[c]>1) r.remove()});"
+ },
+ "env-rescores": {
+  "path": "#/env-rescores",
+  "h": 1120,
+  "wait": 1,
+  "marks": [
+   "#env-csv",
+   "th|CVSS",
+   "th|Controls",
+   "th|Why",
+   "th|KEV-floor",
+   "h2|Blocked by",
+   "h2|Proven"
+  ]
+ },
+ "env-rescores-ips": {
+  "path": "#/env-rescores",
+  "h": 520,
+  "wait": 1,
+  "js": "document.querySelector('#ips-blocked').scrollIntoView(); document.querySelectorAll('#view > *').forEach(e => { if (!e.contains(document.querySelector('#ips-blocked'))) e.remove() }); [...document.querySelector('#ips-blocked').parentElement.children].forEach(e => { if (e.id !== 'ips-blocked' && e.id !== 'view') e.remove() });",
+  "marks": [
+   "#ips-blocked th|Finding",
+   "#ips-blocked th|IPS",
+   "#ips-blocked th|Protected",
+   "#ips-blocked th|Signatures"
+  ]
+ },
+ "env-rescores-form": {
+  "path": "#/findings/{finding}",
+  "h": 1100,
+  "wait": 1,
+  "js": "document.querySelector('#rescore').click(); await new Promise(r=>setTimeout(r,1800)); document.querySelector('[data-ctl=network_segmentation]').click(); const v=document.querySelector('#env-MAV'); v.value='A'; v.dispatchEvent(new Event('change',{bubbles:true})); document.querySelector('.modal textarea[name=reason]').value='Only the administration network can reach SSH on this server.';await new Promise(r=>setTimeout(r,900));",
+  "marks": [
+   "fieldset.env-controls",
+   ".env-grid",
+   "#env-preview",
+   "textarea[name=reason]",
+   "button|Save re-score"
+  ]
+ },
+ "tickets": {
+  "path": "#/tickets?view=board",
+  "h": 900,
+  "marks": [
+   ".seg[role=tablist]",
+   "a.btn-seg|List",
+   "button|New ticket",
+   ".kb-col .kb-card",
+   ".kb-card .kb-move"
+  ]
+ },
+ "tickets-list": {
+  "path": "#/tickets?view=list&limit=25",
+  "h": 720,
+  "rows": 9,
+  "marks": [
+   "form.filters select",
+   "th|Title",
+   "th|State",
+   "th|Due"
+  ]
+ },
+ "tickets-new": {
+  "path": "#/tickets?view=board",
+  "h": 700,
+  "js": "window.newTicket(); await new Promise(r=>setTimeout(r,400));",
+  "marks": [
+   "input[name=title]",
+   "select[name=ticket_type]",
+   "select[name=priority]",
+   "textarea[name=description]",
+   "button|Create"
+  ]
+ },
+ "ticket-board": {
+  "path": "#/ticket-board?ticket_type=change",
+  "h": 760,
+  "marks": [
+   "a.btn-seg|Change",
+   ".kb-col h2",
+   ".kb-card",
+   ".kb-card .kb-move"
+  ]
+ },
+ "tickets-item": {
+  "path": "#/tickets/{ticket}",
+  "h": 1100,
+  "wait": 1,
+  "marks": [
+   "#tr",
+   "h2|Detail",
+   "h3|Device",
+   "h2|Comments",
+   "h2|History"
+  ]
+ },
+ "tickets-item-comment": {
+  "path": "#/tickets/{ticket}",
+  "h": 700,
+  "wait": 1,
+  "js": "document.querySelector('#cm-add').click(); await new Promise(r=>setTimeout(r,500)); document.execCommand('insertText',false,'The new version is installed on shop-web-01. Please test an order.');",
+  "marks": [
+   ".rte-bar",
+   ".rte-area",
+   "button|Add comment"
+  ]
+ },
+ "vulnerabilities": {
+  "path": "#/vulnerabilities",
+  "h": 800,
+  "rows": 10,
+  "marks": [
+   "input[name=q]",
+   "th|Title",
+   "th|EPSS",
+   "th|Risk"
+  ]
+ },
+ "vulnerabilities-item": {
+  "path": "#/vulnerabilities/{vuln}",
+  "h": 1000,
+  "wait": 1,
+  "marks": [
+   "#v-accept",
+   "#v-rescore",
+   "a|Threat intel",
+   ".stat|VEYRS risk",
+   "h2|Affected assets",
+   "h2|Tickets"
+  ]
+ },
+ "vulnerabilities-item-accept": {
+  "path": "#/vulnerabilities/{vuln}",
+  "h": 1100,
+  "wait": 1,
+  "js": "document.querySelector('#v-accept').click(); await new Promise(r=>setTimeout(r,1200));",
+  "marks": [
+   "fieldset.env-controls",
+   "textarea[name=reason]",
+   "input[name=until]",
+   "button|Accept risk"
+  ]
+ },
+ "risks": {
+  "path": "#/risks",
+  "h": 800,
+  "marks": [
+   "button|How a risk is scored",
+   "#add",
+   ".card.stat|Nobody accountable",
+   ".chip",
+   "th|Inherent",
+   "th|Accountable"
+  ]
+ },
+ "risks-add": {
+  "path": "#/risks",
+  "h": 1100,
+  "js": "document.querySelector('#add').click(); await new Promise(r=>setTimeout(r,900));",
+  "marks": [
+   "input[name=title]",
+   "select[name=treatment]",
+   "select[name=likelihood]",
+   "input[name=review_due_at]",
+   "textarea[name=treatment_plan]",
+   "button|Add to the register"
+  ]
+ },
+ "risks-item": {
+  "path": "#/risks/{risk}",
+  "h": 1100,
+  "wait": 1,
+  "marks": [
+   "#edit",
+   "h2|Score",
+   "select[name=residual_likelihood]",
+   "h2|RACI",
+   "select[name=raci]",
+   "h2|Linked to the estate"
+  ]
+ },
+ "changes-requests": {
+  "path": "#/changes-requests",
+  "h": 800,
+  "marks": [
+   "#chg-new",
+   ".kpis",
+   "#chg-st",
+   "th|Risk",
+   "th|State",
+   "th|Window"
+  ]
+ },
+ "changes-requests-form": {
+  "path": "#/changes-requests",
+  "h": 1000,
+  "js": "document.querySelector('#chg-new').click(); await new Promise(r=>setTimeout(r,500));",
+  "marks": [
+   "input[name=title]",
+   "select[name=change_type]",
+   "textarea[name=implementation_plan]",
+   "textarea[name=backout_plan]",
+   "input[name=finding_ids]",
+   "button|Save"
+  ]
+ },
+ "changes-requests-detail": {
+  "path": "#/changes-requests?change={chg_cab}",
+  "h": 1000,
+  "wait": 1,
+  "marks": [
+   "button|Approve",
+   "button|Reject",
+   "h2|Plan",
+   "h2|Risk and impact",
+   "h2|CAB approvals",
+   "h2|History"
+  ]
+ },
+ "changes-calendar": {
+  "path": "#/changes-calendar",
+  "h": 900,
+  "marks": [
+   "a|Earlier",
+   ".chg-today .chg-cal-n",
+   "#cal-w",
+   "#cal-c"
+  ],
+  "js": "const s=[...document.querySelectorAll('.chg-cal-w')].filter(e=>/Server night/.test(e.textContent)); s[2].id='cal-w'; const c=[...document.querySelectorAll('.chg-cal-c')].find(e=>/CHG-00005/.test(e.textContent)); c.innerHTML='<span id=cal-c>'+c.innerHTML+'</span>';"
+ },
+ "changes-config": {
+  "path": "#/changes-config",
+  "h": 800,
+  "marks": [
+   "#chg-w-new",
+   "th|When",
+   "th|Next start",
+   "h2|Approval policies",
+   "th|Needed",
+   "button[data-pol]"
+  ]
+ },
+ "changes-config-window": {
+  "path": "#/changes-config",
+  "h": 900,
+  "js": "document.querySelector('#chg-w-new').click(); await new Promise(r=>setTimeout(r,500)); const q=n=>document.querySelector('.modal input[name='+n+']'); q('name').value='Office computers'; q('timezone').value='Europe/Zurich'; document.querySelectorAll('.modal .checkgrid input')[2].click(); q('hostnames').value='wiki-01, files-transfer';",
+  "marks": [
+   "input[name=name]",
+   "input[name=timezone]",
+   ".checkgrid",
+   "input[name=start_time]",
+   "input[name=duration]",
+   "input[name=hostnames]"
+  ]
+ },
+ "remediation_plus": {
+  "path": "#/remediation_plus?cve=CVE-2024-4577",
+  "h": 1000,
+  "wait": 1,
+  "marks": [
+   "#rem-q",
+   "#rem-go",
+   "th|Fixed versions",
+   "th|Recommended patch",
+   "th|Temporary mitigation",
+   ".rem-src"
+  ],
+  "js": "document.querySelectorAll('#rem-body pre').forEach(p=>{p.style.maxHeight='90px'; p.style.overflow='hidden'});"
+ },
+ "remediation_plus-generate": {
+  "path": "#/remediation_plus?finding={finding}",
+  "h": 760,
+  "wait": 1,
+  "marks": [
+   "#rem-pf",
+   "#rem-params input",
+   "#rem-generate",
+   "h2|Scripts for this finding"
+  ],
+  "js": "const c=document.querySelector('#rem-gen'); for(let e=c.previousElementSibling;e;e=e.previousElementSibling) e.style.display='none'; document.querySelectorAll('.page-head,.filters').forEach(e=>e.style.display='none'); const i=document.querySelectorAll('#rem-params input'); i[0].value='openssh-server'; i[1].value='9.8'; i[2].value='ssh';"
+ },
+ "remediation_plus-scripts": {
+  "path": "#/remediation_plus-scripts",
+  "h": 700,
+  "marks": [
+   "#rem-st",
+   "th|Title",
+   "th|Status",
+   "th|Author",
+   "th|Approver"
+  ]
+ },
+ "remediation_plus-scripts-detail": {
+  "path": "#/remediation_plus-scripts?id={script}",
+  "h": 780,
+  "wait": 1,
+  "marks": [
+   "#rem-dl",
+   "#rem-edit",
+   "h2|Procedure",
+   "h3|Verification",
+   "h3|Rollback",
+   "h2|Script"
+  ]
+ },
+ "remediation_plus-guidance": {
+  "path": "#/remediation_plus-guidance",
+  "h": 700,
+  "marks": [
+   "#rem-g-new",
+   "th|CVE",
+   "th|Mitigation",
+   "th|By",
+   "button[data-edit]"
+  ]
+ },
+ "remediation_plus-guidance-form": {
+  "path": "#/remediation_plus-guidance",
+  "h": 1100,
+  "js": "document.querySelector('#rem-g-new').click(); await new Promise(r=>setTimeout(r,500));",
+  "marks": [
+   "input[name=cve_id]",
+   "input[name=product_key]",
+   "textarea[name=recommended_patch]",
+   "textarea[name=mitigation]",
+   "button|Save"
+  ]
+ },
+ "issues": {
+  "path": "#/issues",
+  "h": 760,
+  "marks": [
+   "input[name=q]",
+   "th|Issue",
+   "th|Remote status",
+   "th|VEYRS finding",
+   "button|Refresh"
+  ]
+ }
+}

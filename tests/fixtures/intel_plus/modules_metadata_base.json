@@ -1,0 +1,33 @@
+{
+  "exploit_multi/http/examplelib_rce": {
+    "name": "examplelib Template Remote Code Execution",
+    "fullname": "exploit/multi/http/examplelib_rce",
+    "aliases": [],
+    "rank": 600,
+    "disclosure_date": "2099-01-25",
+    "type": "exploit",
+    "author": ["A. Researcher"],
+    "description": "This module exploits template evaluation in examplelib.",
+    "references": ["CVE-2099-1001", "URL-https://example.com/writeup"],
+    "platform": "python",
+    "arch": "python",
+    "rport": 8080,
+    "targets": ["Automatic"],
+    "mod_time": "2099-01-26 10:00:00 +0000",
+    "path": "/modules/exploits/multi/http/examplelib_rce.rb",
+    "is_install_path": true,
+    "ref_name": "multi/http/examplelib_rce",
+    "check": true
+  },
+  "auxiliary_scanner/http/examplelib_version": {
+    "name": "examplelib Version Scanner",
+    "fullname": "auxiliary/scanner/http/examplelib_version",
+    "rank": 300,
+    "disclosure_date": null,
+    "type": "auxiliary",
+    "references": ["CVE-2099-1003"],
+    "platform": "",
+    "path": "/modules/auxiliary/scanner/http/examplelib_version.rb",
+    "check": false
+  }
+}

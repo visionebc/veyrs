@@ -1,0 +1,36 @@
+[Unit]
+Description=VEYRS module units (start the workers of enabled modules, stop the others)
+Documentation=file:///opt/veyrs/docs/functional/modules.md
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Root on purpose, and only to enable/disable --now the units the optional
+# modules declare (ModuleSpec.units). The API that records the switch is
+# sandboxed and cannot start or stop anything. Every app node runs this: units
+# are per node. If the switch cannot be read, nothing changes.
+User=root
+WorkingDirectory=/opt/veyrs/backend
+EnvironmentFile=/opt/veyrs/.env
+Environment=PYTHONPATH=/opt/veyrs/backend
+ExecStart=/opt/veyrs/venv/bin/python -m veyrs modules sync-units
+TimeoutStartSec=180
+UMask=0077
+
+# It reads the database and talks to systemd over D-Bus; it writes no file. The
+# capabilities stay: systemd asks the caller for CAP_SYS_ADMIN.
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native

@@ -1,0 +1,43 @@
+[Unit]
+Description=VEYRS audit retention (deletes audit records past their retention period)
+Documentation=file:///opt/veyrs/docs/security/hardening.md
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Only the table owner may delete from the audit trails (SEC-08), and the owner's
+# connection string must stay out of reach of every process of the `veyrs` user,
+# the API first. So this runs as a user of its own that exists only while it
+# runs; systemd reads .env as root and hands it over. Everything else that
+# `veyrs maintenance` does stays in veyrs-intel-sync.service.
+DynamicUser=yes
+# To read the code where an administrator closed /opt/veyrs to everybody else.
+SupplementaryGroups=veyrs
+WorkingDirectory=/opt/veyrs/backend
+EnvironmentFile=/opt/veyrs/.env
+Environment=PYTHONPATH=/opt/veyrs/backend
+ExecStart=/opt/veyrs/venv/bin/python -B -m veyrs prune --apply --table audit_log --table ai_audit_log --table auth_events
+TimeoutStartSec=3600
+Nice=10
+IOSchedulingClass=idle
+
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectProc=invisible
+InaccessiblePaths=-/opt/veyrs/var
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+UMask=0077

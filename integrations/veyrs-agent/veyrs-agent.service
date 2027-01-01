@@ -1,0 +1,64 @@
+[Unit]
+Description=VEYRS execution agent (scanner runner)
+Documentation=https://veyrs-app-1.example.com/docs-center/DEPLOYMENT.html
+After=network-online.target veyrs-api.service
+Wants=network-online.target
+
+[Service]
+Type=exec
+# Its own account: this runs scanners that read what hostile hosts answer. An
+# agent installed by hand before 0.122 runs as root; to move it, see
+# docs/operations/services.md#moving-an-agent-that-runs-as-root.
+User=veyrs-agent
+Group=veyrs-agent
+# /var/lib/veyrs-agent, created and owned by systemd: nuclei keeps its ~13.5k
+# templates, its configuration and its cache in HOME.
+StateDirectory=veyrs-agent
+StateDirectoryMode=0750
+Environment=HOME=/var/lib/veyrs-agent
+WorkingDirectory=/opt/veyrs/integrations/veyrs-agent
+# VEYRS_URL, VEYRS_AGENT_TOKEN, VEYRS_AGENT_ALLOW, VEYRS_AGENT_RESOLVERS.
+# 0600 root: the token is a credential that reaches the agent data plane;
+# systemd reads the file as root and hands the values over.
+EnvironmentFile=/etc/veyrs-agent/agent.env
+Environment=PYTHONUNBUFFERED=1
+# var/ is closed to this account: show it the managed allowlist somewhere else.
+BindReadOnlyPaths=-/opt/veyrs/var/agent/managed-allow.d:/run/veyrs-managed-allow.d
+Environment=VEYRS_AGENT_MANAGED_ALLOW_DIR=/run/veyrs-managed-allow.d
+# nuclei without templates does not fail: it reports every host as clean.
+ExecStartPre=/bin/sh -c 'command -v nuclei >/dev/null || exit 0; find "$$HOME/nuclei-templates" -name "*.yaml" 2>/dev/null | grep -q . || { echo "no nuclei templates in $$HOME/nuclei-templates: see docs/operations/services.md" >&2; exit 1; }'
+ExecStart=/opt/veyrs/venv/bin/python veyrs_agent.py --poll 5 --job-timeout 1800
+
+# The agent exits 0 on KeyboardInterrupt, so SIGINT is a graceful stop where
+# SIGTERM is not. A job in flight is abandoned either way and its lease is
+# collected by `POST /api/v1/agents/maintenance/reap`.
+KillSignal=SIGINT
+# Longer than --job-timeout would block a reboot behind a running scan; shorter
+# is honest about what happens: the lease is reaped, the scan is re-queued.
+TimeoutStopSec=60
+Restart=always
+RestartSec=10
+
+# --- hardening. nmap has no raw sockets here (it does a connect scan), as in the
+# container. No MemoryDenyWriteExecute (semgrep and zap generate code) and no
+# RestrictAddressFamilies (nmap reads the interfaces through netlink).
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectProc=invisible
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

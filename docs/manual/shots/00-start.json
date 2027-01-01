@@ -1,0 +1,48 @@
+{
+ "around": {
+  "path": "#/findings",
+  "full": true,
+  "h": 900,
+  "marks": [
+   "#nav a|Findings",
+   "#search-form",
+   "#kb-btn",
+   "#notif-btn",
+   "#acct-btn",
+   ".page-help-btn"
+  ]
+ },
+ "signin": {
+  "anon": true,
+  "path": "",
+  "w": 1100,
+  "h": 760,
+  "marks": [
+   "#l-org",
+   "#l-email",
+   "#l-pass",
+   "#login-form button[type=submit]",
+   "#forgot-btn"
+  ]
+ },
+ "around-help": {
+  "path": "#/findings",
+  "full": true,
+  "h": 620,
+  "js": "document.querySelector('.page-help-btn').click()",
+  "marks": [
+   ".page-help-btn",
+   ".page-help-pop .page-help-more"
+  ]
+ },
+ "settings": {
+  "path": "#/settings",
+  "full": true,
+  "h": 860,
+  "marks": [
+   "#nav-pinned a|Settings",
+   ".cfg-nav input",
+   ".cfg-nav button|Data intake"
+  ]
+ }
+}

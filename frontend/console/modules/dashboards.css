@@ -1,0 +1,52 @@
+/* VEYRS Console -- Posture dashboards. Tokens only (console.css); prefixes `dash-`, `rep-`. */
+.dash-body { min-width: 0; }
+/* (0.84.3) packSpans() widths the core grid has no class for */
+.dash > .span-3 { grid-column: span 3; } .dash > .span-9 { grid-column: span 9; }
+.dash > .span-10 { grid-column: span 10; } .dash > .span-11 { grid-column: span 11; }
+@media (max-width: 1200px) {
+  .dash > .span-3 { grid-column: span 6; }
+  .dash > :is(.span-9, .span-10, .span-11) { grid-column: span 12; }
+}
+@media (max-width: 640px) { .dash > .card { grid-column: span 12; } }
+/* Cards of a row share its height: the body takes what the header leaves. */
+.dash > .card { display: flex; flex-direction: column; }
+.dash > .card > .dash-body { flex: 1 1 auto; }
+.dash-drill { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+/* (0.85.2) Remediation SLA: headline, one inside/late bar with the target
+   marked, one row per severity. Rows drop out in a narrow (quarter) card. */
+.dash-body:has(> .dash-sla) { container-type: inline-size; }
+.dash-sla { display: grid; gap: 10px; }
+.dash-sla-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+.dash-sla-head .value { font-size: 28px; font-weight: 600; color: var(--text); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.dash-sla-target { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 999px; }
+.dash-sla-target.ok { color: var(--veyrs-remediated); background: color-mix(in srgb, var(--veyrs-remediated) 14%, transparent); }
+.dash-sla-target.bad { color: var(--sev-critical); background: color-mix(in srgb, var(--sev-critical) 14%, transparent); }
+.dash-sla-bar { position: relative; display: flex; gap: 2px; height: 8px; border-radius: 4px; background: var(--surface-2); }
+.dash-sla-total .dash-sla-bar { height: 14px; }
+.dash-sla-bar > span { display: block; min-width: 3px; flex-basis: 0; }
+.dash-sla-bar > span:first-child { border-radius: 4px 0 0 4px; } .dash-sla-bar > span:last-of-type { border-radius: 0 4px 4px 0; }
+.dash-sla-bar > span:only-of-type { border-radius: 4px; }
+.dash-sla .in { background: var(--veyrs-remediated); } .dash-sla .out { background: var(--sev-critical); }
+.dash-sla-bar > i { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--text); border-radius: 1px; }
+.dash-sla-legend { display: flex; justify-content: space-between; gap: 12px; }
+.dash-sla-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
+.dash-sla-late.bad, .dash-sla-late.bad a { color: var(--sev-critical); font-weight: 600; }
+.dash-sla-rows { display: grid; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
+.dash-sla-row { display: grid; grid-template-columns: 104px minmax(0, 1fr) 52px 72px; align-items: center; gap: 12px; font-size: 12.5px; }
+.dash-sla-row .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--text); }
+.dash-sla-row .dash-sla-late { text-align: right; color: var(--text-muted); font-size: 12px; }
+.dash-sla-sev { display: inline-flex; align-items: center; gap: 8px; color: var(--text-secondary); }
+.dash-sla-sev i { width: 8px; height: 8px; border-radius: 2px; }
+@container (max-width: 360px) { .dash-sla-rows { display: none; } .dash-sla-head .value { font-size: 24px; } }
+.dash-editbar { margin: 0 0 14px; }
+.dash-editctl { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dash-editctl select { width: auto; max-width: 280px; }
+.dash-tools { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.dash-edit { outline: 1px dashed var(--border); outline-offset: 2px; cursor: grab; }
+.dash-edit:focus-within { outline-color: var(--primary); }
+/* (0.87.3) Report catalogue: each card is 5 subgrid rows (title, description, sources,
+   filters, formats), so every part starts at the same height across a row of cards. */
+.rep-grid > .rep-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 10px; }
+.rep-grid > .rep-card > h2 { margin-bottom: 6px; }
+.rep-grid > .rep-card > p { margin: 0; }
+.rep-grid > .rep-card > .row { align-self: end; }

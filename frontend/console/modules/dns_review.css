@@ -1,0 +1,19 @@
+/* VEYRS Console -- DNS and connections review. Tokens only; everything here is prefixed `dr-`. */
+
+.dr-dev { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.dr-dev h2 { margin: 0; overflow-wrap: anywhere; }
+.dr-finding { padding: 10px 0; border-top: 1px solid var(--border); }
+.dr-dev + .dr-finding { margin-top: 12px; }
+.dr-finding > summary { overflow-wrap: anywhere; line-height: 1.7; }
+.dr-finding p { margin: 4px 0; }
+.dr-reasons, .dr-examples { list-style: none; margin: 8px 0; padding: 0; }
+.dr-reasons li { display: grid; grid-template-columns: 44px 1fr; gap: 10px; padding: 3px 0; overflow-wrap: anywhere; }
+.dr-pts { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.dr-reasons .dr-sum { color: var(--text-secondary); border-top: 1px solid var(--border); margin-top: 4px; }
+.dr-examples li { padding: 2px 0; overflow-wrap: anywhere; }
+.dr-finding summary { cursor: pointer; }
+.dr-note { border-left: 3px solid var(--veyrs-warning); padding-left: 10px; margin: 10px 0; overflow-wrap: anywhere; }
+td .mono.dr-url { white-space: normal; overflow-wrap: anywhere; }
+.dr-acts { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+/* The hidden file input is absolute: without this it widens the page, not the table. */
+.dr-acts label { position: relative; }

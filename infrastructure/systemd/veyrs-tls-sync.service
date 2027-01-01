@@ -1,0 +1,35 @@
+[Unit]
+Description=VEYRS web certificate installer (applies the certificate chosen in the console to this node's nginx)
+Documentation=file:///opt/veyrs/docs/functional/web-certificate.md
+After=network-online.target nginx.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Root on purpose, and the ONLY part of VEYRS that writes nginx's TLS files and
+# reloads it. The API that records the decision is sandboxed
+# (ProtectSystem=strict, NoNewPrivileges) and can do neither.
+User=root
+WorkingDirectory=/opt/veyrs/backend
+EnvironmentFile=/opt/veyrs/.env
+Environment=PYTHONPATH=/opt/veyrs/backend
+ExecStart=/opt/veyrs/venv/bin/python -m veyrs tls-sync
+TimeoutStartSec=120
+UMask=0077
+
+# It writes /etc/veyrs/tls, runs `nginx -t` and asks systemd for the reload.
+# `nginx -t` opens nginx's logs, pid file and temp folders under /var and /run,
+# binds port 443 and may compile regular expressions: hence `full` and not
+# `strict`, the capabilities, and no MemoryDenyWriteExecute.
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+ReadWritePaths=-/etc/veyrs
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+LockPersonality=yes
+SystemCallArchitectures=native

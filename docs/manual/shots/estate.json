@@ -1,0 +1,494 @@
+{
+ "assets": {
+  "path": "#/assets",
+  "h": 860,
+  "rows": 9,
+  "marks": [
+   "button|New asset",
+   "a|Match to teams",
+   "th input:not([type=checkbox])",
+   "tbody input[type=checkbox]",
+   "th|Criticality",
+   "th|Exposure"
+  ]
+ },
+ "assets-new": {
+  "path": "#/assets",
+  "h": 1100,
+  "js": "const c=(q,t)=>[...document.querySelectorAll(q)].find(e=>e.offsetWidth&&e.textContent.includes(t)).click();const w=ms=>new Promise(r=>setTimeout(r,ms));const s=(n,v)=>{const e=(document.querySelector('.modal')||document).querySelector('[name=\"'+n+'\"]');if(e.type==='checkbox')e.checked=v;else{e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))}};c('button','New asset');await w(600);s('name','shop-web-03');s('ips','203.0.113.13');s('hostname','shop-web-03.example.com');s('criticality','high');s('exposure','internet');",
+  "marks": [
+   "[name=name]",
+   "[name=ips]",
+   "[name=criticality]",
+   "[name=data_classification]",
+   "[name=exposure]",
+   "button|Create asset"
+  ]
+ },
+ "assets-item": {
+  "path": "#/assets/{asset}",
+  "h": 1055,
+  "wait": 1,
+  "rows": 4,
+  "marks": [
+   "button|Edit",
+   "button|Re-correlate",
+   "button|Delete",
+   ".stat .label|Max VEYRS risk",
+   "h2|Business context",
+   "h2|Installed products"
+  ]
+ },
+ "assets-item-fix": {
+  "path": "#/assets/{asset}",
+  "h": 548,
+  "wait": 2,
+  "rows": 5,
+  "js": "const c=(q,t)=>[...document.querySelectorAll(q)].find(e=>e.offsetWidth&&e.textContent.includes(t)).click();const w=ms=>new Promise(r=>setTimeout(r,ms));const s=(n,v)=>{const e=(document.querySelector('.modal')||document).querySelector('[name=\"'+n+'\"]');if(e.type==='checkbox')e.checked=v;else{e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))}};const from=t=>{let e=[...document.querySelectorAll('#view h2')].find(e=>e.textContent.includes(t)).closest('.card,section');const v=document.querySelector('#view');for(;e&&e!==v;e=e.parentElement)while(e.previousElementSibling)e.previousElementSibling.remove()};from('Fix plan');",
+  "marks": [
+   "h2|Fix plan"
+  ]
+ },
+ "asset-catalog": {
+  "path": "#/asset-catalog",
+  "h": 1000,
+  "marks": [
+   "button|Save",
+   "h2|Data classification",
+   "th|What it means here",
+   "h2|Exposure"
+  ]
+ },
+ "asset-catalog-tags": {
+  "path": "#/asset-catalog",
+  "h": 955,
+  "js": "const c=(q,t)=>[...document.querySelectorAll(q)].find(e=>e.offsetWidth&&e.textContent.includes(t)).click();const w=ms=>new Promise(r=>setTimeout(r,ms));const s=(n,v)=>{const e=(document.querySelector('.modal')||document).querySelector('[name=\"'+n+'\"]');if(e.type==='checkbox')e.checked=v;else{e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))}};const from=t=>{let e=[...document.querySelectorAll('#view h2')].find(e=>e.textContent.includes(t)).closest('.card,section');const v=document.querySelector('#view');for(;e&&e!==v;e=e.parentElement)while(e.previousElementSibling)e.previousElementSibling.remove()};from('Tags');",
+  "marks": [
+   "#cat-tags",
+   "h2|Compensating controls",
+   "h2|Business services"
+  ]
+ },
+ "sbom": {
+  "path": "#/sbom",
+  "h": 830,
+  "marks": [
+   "button|Import SBOM",
+   ".stat .label|Vulnerable matches",
+   "h2|License risk",
+   "input[type=search], #view input",
+   "th|Deployed on",
+   "th|Vulnerable"
+  ]
+ },
+ "sbom-import": {
+  "path": "#/sbom",
+  "h": 900,
+  "js": "const c=(q,t)=>[...document.querySelectorAll(q)].find(e=>e.offsetWidth&&e.textContent.includes(t)).click();const w=ms=>new Promise(r=>setTimeout(r,ms));const s=(n,v)=>{const e=(document.querySelector('.modal')||document).querySelector('[name=\"'+n+'\"]');if(e.type==='checkbox')e.checked=v;else{e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))}};c('button','Import SBOM');await w(700);",
+  "marks": [
+   "input[type=file]",
+   "[name=subject_name]",
+   "[name=asset_id]",
+   "button|Import"
+  ]
+ },
+ "sbom-subject": {
+  "path": "#/sbom-subject/{sbom}",
+  "h": 620,
+  "js": "const c=(q,t)=>[...document.querySelectorAll(q)].find(e=>e.offsetWidth&&e.textContent.includes(t)).click();const w=ms=>new Promise(r=>setTimeout(r,ms));const s=(n,v)=>{const e=(document.querySelector('.modal')||document).querySelector('[name=\"'+n+'\"]');if(e.type==='checkbox')e.checked=v;else{e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))}};c('.tabs button','Vulnerabilities');await w(700);",
+  "marks": [
+   "button|Edit",
+   "button|Re-match",
+   "button|Import new version",
+   ".tabs button|Vulnerabilities",
+   "th|Fixed in",
+   "th|How it is included"
+  ]
+ },
+ "sbom-subject-changes": {
+  "path": "#/sbom-subject/{sbom}",
+  "h": 700,
+  "js": "const c=(q,t)=>[...document.querySelectorAll(q)].find(e=>e.offsetWidth&&e.textContent.includes(t)).click();const w=ms=>new Promise(r=>setTimeout(r,ms));const s=(n,v)=>{const e=(document.querySelector('.modal')||document).querySelector('[name=\"'+n+'\"]');if(e.type==='checkbox')e.checked=v;else{e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))}};c('.tabs button','Changes');await w(900);",
+  "marks": [
+   ".tabs button|Changes",
+   "h3|Added",
+   "h3|Removed",
+   "h3|Upgraded"
+  ]
+ },
+ "sbom-config": {
+  "path": "#/sbom-config",
+  "h": 980,
+  "marks": [
+   "h3|License policy",
+   "h3|Internal namespaces",
+   "h3|Outbound lookups",
+   "[name=generate_findings]",
+   "button|Save"
+  ]
+ },
+ "secrets_exposure": {
+  "path": "#/secrets_exposure",
+  "h": 850,
+  "marks": [
+   "button|Scan a file",
+   "button|Import a report",
+   ".stat .label|Critical or high",
+   "button|Filter",
+   "th|Preview",
+   "th|Status"
+  ]
+ },
+ "secrets_exposure-scan": {
+  "path": "#/secrets_exposure",
+  "h": 800,
+  "js": "const c=(q,t)=>[...document.querySelectorAll(q)].find(e=>e.offsetWidth&&e.textContent.includes(t)).click();const w=ms=>new Promise(r=>setTimeout(r,ms));const s=(n,v)=>{const e=(document.querySelector('.modal')||document).querySelector('[name=\"'+n+'\"]');if(e.type==='checkbox')e.checked=v;else{e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))}};c('button','Scan a file');await w(900);",
+  "marks": [
+   "[name=file]",
+   "[name=asset_id]",
+   "[name=repository]",
+   ".btn-primary"
+  ]
+ },
+ "secrets_exposure-secret": {
+  "path": "#/secrets_exposure-secret/{secret}",
+  "h": 780,
+  "marks": [
+   "h2|Details",
+   "select",
+   "button|Change status",
+   "h2|Remediation",
+   "h2|Sightings"
+  ]
+ },
+ "secrets_exposure-scans": {
+  "path": "#/secrets_exposure-scans",
+  "h": 640,
+  "marks": [
+   "th|Kind",
+   "th|Status",
+   "th|Secrets found",
+   "th|New",
+   "th|Skipped"
+  ]
+ },
+ "secrets_exposure-repos": {
+  "path": "#/secrets_exposure-repos",
+  "h": 460,
+  "marks": [
+   "button|Add repository",
+   "th|Token",
+   "th|Last scan",
+   "td button|Scan now"
+  ]
+ },
+ "secrets_exposure-repos-add": {
+  "path": "#/secrets_exposure-repos",
+  "h": 900,
+  "js": "const c=(q,t)=>[...document.querySelectorAll(q)].find(e=>e.offsetWidth&&e.textContent.includes(t)).click();const w=ms=>new Promise(r=>setTimeout(r,ms));const s=(n,v)=>{const e=(document.querySelector('.modal')||document).querySelector('[name=\"'+n+'\"]');if(e.type==='checkbox')e.checked=v;else{e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))}};c('button','Add repository');await w(900);s('name','order-reports');s('url','https://git.example.com/shop/order-reports');s('mode','git');await w(300);",
+  "marks": [
+   "[name=url]",
+   "[name=mode]",
+   "[name=branch]",
+   "[name=token]",
+   "[name=asset_id]",
+   ".btn-primary"
+  ]
+ },
+ "attack_paths": {
+  "path": "#/attack_paths",
+  "h": 1000,
+  "wait": 2,
+  "marks": [
+   "button|Recompute now",
+   ".stat",
+   "h2|Graph",
+   "button|Reset view"
+  ]
+ },
+ "attack_paths-list": {
+  "path": "#/attack_paths",
+  "h": 760,
+  "rows": 6,
+  "wait": 2,
+  "js": "const c=(q,t)=>[...document.querySelectorAll(q)].find(e=>e.offsetWidth&&e.textContent.includes(t)).click();const w=ms=>new Promise(r=>setTimeout(r,ms));const s=(n,v)=>{const e=(document.querySelector('.modal')||document).querySelector('[name=\"'+n+'\"]');if(e.type==='checkbox')e.checked=v;else{e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))}};const from=t=>{let e=[...document.querySelectorAll('#view h2')].find(e=>e.textContent.includes(t)).closest('.card,section');const v=document.querySelector('#view');for(;e&&e!==v;e=e.parentElement)while(e.previousElementSibling)e.previousElementSibling.remove()};from('Potential paths by');",
+  "marks": [
+   "th|Target",
+   "th|Route",
+   "th|Score",
+   "th|Confidence"
+  ]
+ },
+ "attack_paths-config": {
+  "path": "#/attack_paths-config",
+  "h": 960,
+  "rows": 3,
+  "marks": [
+   "button|Add zone",
+   "th|Networks",
+   "button|Allow a flow",
+   "button|Add relationship"
+  ]
+ },
+ "attack_paths-config-crown": {
+  "path": "#/attack_paths-config",
+  "h": 900,
+  "js": "const c=(q,t)=>[...document.querySelectorAll(q)].find(e=>e.offsetWidth&&e.textContent.includes(t)).click();const w=ms=>new Promise(r=>setTimeout(r,ms));const s=(n,v)=>{const e=(document.querySelector('.modal')||document).querySelector('[name=\"'+n+'\"]');if(e.type==='checkbox')e.checked=v;else{e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))}};const from=t=>{let e=[...document.querySelectorAll('#view h2')].find(e=>e.textContent.includes(t)).closest('.card,section');const v=document.querySelector('#view');for(;e&&e!==v;e=e.parentElement)while(e.previousElementSibling)e.previousElementSibling.remove()};from('Crown jewels');",
+  "marks": [
+   ".lbl|Asset criticality",
+   "[name=tags]",
+   "[name=max_hops]",
+   ".lbl|Assume breach"
+  ]
+ },
+ "bizservices": {
+  "path": "#/bizservices",
+  "h": 1000,
+  "wait": 1,
+  "marks": [
+   "button|Add service",
+   "a|Metrics source",
+   "h2|Service map",
+   "th|Health",
+   "th|Assessment"
+  ]
+ },
+ "bizservices-detail": {
+  "path": "#/bizservices-detail/{biz}",
+  "h": 920,
+  "wait": 1,
+  "marks": [
+   "button|Evaluate now",
+   "button|Edit",
+   "button|Delete",
+   ".stat",
+   "h2|Assessment",
+   "h2|Health score"
+  ]
+ },
+ "bizservices-detail-parts": {
+  "path": "#/bizservices-detail/{biz}",
+  "h": 770,
+  "wait": 1,
+  "js": "const c=(q,t)=>[...document.querySelectorAll(q)].find(e=>e.offsetWidth&&e.textContent.includes(t)).click();const w=ms=>new Promise(r=>setTimeout(r,ms));const s=(n,v)=>{const e=(document.querySelector('.modal')||document).querySelector('[name=\"'+n+'\"]');if(e.type==='checkbox')e.checked=v;else{e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))}};const from=t=>{let e=[...document.querySelectorAll('#view h2')].find(e=>e.textContent.includes(t)).closest('.card,section');const v=document.querySelector('#view');for(;e&&e!==v;e=e.parentElement)while(e.previousElementSibling)e.previousElementSibling.remove()};from('KPIs');",
+  "marks": [
+   "button|Add KPI",
+   "td button|Test",
+   "button|Add asset",
+   "button|Add dependency"
+  ]
+ },
+ "bizservices-config": {
+  "path": "#/bizservices-config",
+  "h": 800,
+  "marks": [
+   "[name=metrics_url]",
+   "[name=metrics_token]",
+   "[name=warning_below]",
+   "[name=critical_below]",
+   "button|Save"
+  ]
+ },
+ "easm": {
+  "path": "#/easm",
+  "h": 1010,
+  "wait": 1,
+  "marks": [
+   "a|Scopes and settings",
+   ".stat",
+   ".tabs button|Changes",
+   "button|Apply",
+   "th|Classification",
+   "th|Open ports"
+  ]
+ },
+ "easm-changes": {
+  "path": "#/easm",
+  "h": 884,
+  "rows": 7,
+  "js": "const c=(q,t)=>[...document.querySelectorAll(q)].find(e=>e.offsetWidth&&e.textContent.includes(t)).click();const w=ms=>new Promise(r=>setTimeout(r,ms));const s=(n,v)=>{const e=(document.querySelector('.modal')||document).querySelector('[name=\"'+n+'\"]');if(e.type==='checkbox')e.checked=v;else{e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))}};c('.tabs button','Changes');await w(900);",
+  "marks": [
+   "th|Severity",
+   "th|Change",
+   "td button|Acknowledge"
+  ]
+ },
+ "easm-host": {
+  "path": "#/easm-host/{easm_host}",
+  "h": 750,
+  "marks": [
+   "button|Promote to asset",
+   "button|Link to an asset",
+   "h2|Discovery",
+   "h2|Exposure",
+   "h2|Services",
+   "h2|Certificates"
+  ]
+ },
+ "easm-scopes": {
+  "path": "#/easm-scopes",
+  "h": 1025,
+  "marks": [
+   "button|Add scope",
+   "button|Attest ownership",
+   "button|Revoke",
+   "button|Run now",
+   "button|Check DNS record"
+  ]
+ },
+ "easm-scopes-add": {
+  "path": "#/easm-scopes",
+  "h": 1100,
+  "js": "const c=(q,t)=>[...document.querySelectorAll(q)].find(e=>e.offsetWidth&&e.textContent.includes(t)).click();const w=ms=>new Promise(r=>setTimeout(r,ms));const s=(n,v)=>{const e=(document.querySelector('.modal')||document).querySelector('[name=\"'+n+'\"]');if(e.type==='checkbox')e.checked=v;else{e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))}};c('button','Add scope');await w(900);s('value','example.com');",
+  "marks": [
+   "[name=kind]",
+   "[name=value]",
+   "[name=profile]",
+   "[name=schedule_hours]",
+   "[name=exclusions]",
+   ".btn-primary"
+  ]
+ },
+ "easm-scopes-attest": {
+  "path": "#/easm-scopes",
+  "h": 800,
+  "js": "const c=(q,t)=>[...document.querySelectorAll(q)].find(e=>e.offsetWidth&&e.textContent.includes(t)).click();const w=ms=>new Promise(r=>setTimeout(r,ms));const s=(n,v)=>{const e=(document.querySelector('.modal')||document).querySelector('[name=\"'+n+'\"]');if(e.type==='checkbox')e.checked=v;else{e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))}};c('button','Attest ownership');await w(900);s('justification','This address range belongs to Example Corp. The contract is in the safe.');",
+  "marks": [
+   "[name=justification]",
+   "[name=expires]",
+   ".btn-primary"
+  ]
+ },
+ "cloud": {
+  "path": "#/cloud",
+  "h": 960,
+  "marks": [
+   ".tabs button|Overview",
+   ".stat",
+   "h2|Most affected",
+   "h2|Import a posture",
+   "h2|Recent posture"
+  ]
+ },
+ "cloud-analyses": {
+  "path": "#/cloud",
+  "h": 760,
+  "js": "const c=(q,t)=>[...document.querySelectorAll(q)].find(e=>e.offsetWidth&&e.textContent.includes(t)).click();const w=ms=>new Promise(r=>setTimeout(r,ms));const s=(n,v)=>{const e=(document.querySelector('.modal')||document).querySelector('[name=\"'+n+'\"]');if(e.type==='checkbox')e.checked=v;else{e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))}};c('.tabs button','Analyses');await w(900);",
+  "marks": [
+   ".tabs button|Analyses",
+   "h2|Kubernetes",
+   "h2|Docker",
+   "h2|Analyses"
+  ]
+ },
+ "cloud-clusters": {
+  "path": "#/cloud",
+  "h": 480,
+  "js": "const c=(q,t)=>[...document.querySelectorAll(q)].find(e=>e.offsetWidth&&e.textContent.includes(t)).click();const w=ms=>new Promise(r=>setTimeout(r,ms));const s=(n,v)=>{const e=(document.querySelector('.modal')||document).querySelector('[name=\"'+n+'\"]');if(e.type==='checkbox')e.checked=v;else{e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))}};c('.tabs button','Clusters');await w(900);",
+  "marks": [
+   "button|Add cluster",
+   "td button|Collect now"
+  ]
+ },
+ "cloud-discovery": {
+  "path": "#/cloud",
+  "h": 560,
+  "js": "const c=(q,t)=>[...document.querySelectorAll(q)].find(e=>e.offsetWidth&&e.textContent.includes(t)).click();const w=ms=>new Promise(r=>setTimeout(r,ms));const s=(n,v)=>{const e=(document.querySelector('.modal')||document).querySelector('[name=\"'+n+'\"]');if(e.type==='checkbox')e.checked=v;else{e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))}};c('.tabs button','Discovery');await w(900);",
+  "marks": [
+   ".tabs button|Discovery",
+   "input[type=file]",
+   "button|Preview"
+  ]
+ },
+ "cloud-analysis": {
+  "path": "#/cloud-analysis/{k8s}",
+  "h": 860,
+  "rows": 4,
+  "marks": [
+   ".stat",
+   "select",
+   "th|Object",
+   "th|Recommendation",
+   "a|All analyses || button|All analyses"
+  ]
+ },
+ "identity": {
+  "path": "#/identity",
+  "h": 884,
+  "rows": 8,
+  "marks": [
+   ".stat",
+   "h2|Open detections",
+   "h3|By kind",
+   "h2|Highest exposure"
+  ]
+ },
+ "identity-principals": {
+  "path": "#/identity-principals",
+  "h": 800,
+  "rows": 7,
+  "marks": [
+   "[name=q]",
+   "button|Apply",
+   "th|Privilege",
+   "th|Exposure",
+   "tbody td"
+  ]
+ },
+ "identity-principals-item": {
+  "path": "#/identity-principals/{svcacc}",
+  "h": 1100,
+  "marks": [
+   ".stat",
+   "h2|Why this score",
+   "h2|Attributes",
+   "h2|Detections",
+   "h2|Member of"
+  ]
+ },
+ "identity-privileged": {
+  "path": "#/identity-privileged",
+  "h": 650,
+  "marks": [
+   "tbody td",
+   "th|Privilege",
+   "th|Exposure",
+   "th|Last sign-in",
+   "th|Status"
+  ]
+ },
+ "identity-detections": {
+  "path": "#/identity-detections",
+  "h": 860,
+  "rows": 8,
+  "marks": [
+   "button|Apply",
+   "th|Detection",
+   "th|Principal",
+   "th|Last seen",
+   "td button|Resolve"
+  ]
+ },
+ "identity-config": {
+  "path": "#/identity-config",
+  "h": 360,
+  "marks": [
+   "button|Add directory",
+   "th|Collection",
+   "td button|Collect now"
+  ]
+ },
+ "identity-config-add": {
+  "path": "#/identity-config",
+  "h": 1100,
+  "js": "const c=(q,t)=>[...document.querySelectorAll(q)].find(e=>e.offsetWidth&&e.textContent.includes(t)).click();const w=ms=>new Promise(r=>setTimeout(r,ms));const s=(n,v)=>{const e=(document.querySelector('.modal')||document).querySelector('[name=\"'+n+'\"]');if(e.type==='checkbox')e.checked=v;else{e.value=v;e.dispatchEvent(new Event('change',{bubbles:true}))}};c('button','Add directory');await w(900);s('name','Office directory');s('host','dc-01.example.com');s('base_dn','DC=example,DC=com');s('bind_dn','CN=reader,OU=Service,DC=example,DC=com');",
+  "marks": [
+   "[name=kind]",
+   "[name=host]",
+   "[name=bind_dn]",
+   "[name=secret]",
+   "[name=collect_interval_hours]",
+   ".btn-primary"
+  ]
+ }
+}

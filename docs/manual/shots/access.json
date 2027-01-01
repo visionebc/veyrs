@@ -1,0 +1,342 @@
+{
+ "admin-users": {
+  "path": "#/admin?tab=users",
+  "h": 760,
+  "rows": 7,
+  "marks": [
+   "button|Add user",
+   "th|Source",
+   "th|MFA",
+   "th|Password",
+   "td button|Scope",
+   "td button|Edit"
+  ]
+ },
+ "admin-users-add": {
+  "path": "#/admin?tab=users",
+  "h": 1200,
+  "js": "const s=(n,v)=>{const e=(document.querySelector('.modal')||document).querySelector('[name=\"'+n+'\"]');if(e.type==='checkbox'||e.type==='radio')e.checked=v;else e.value=v};const w=ms=>new Promise(r=>setTimeout(r,ms));document.querySelector('#add').click();await w(700);s('email','sam.rivera@example.com');s('username','sam.rivera');s('full_name','Sam Rivera');s('password','example-password');document.querySelector('.modal [name=role][value=security-engineer]').checked=true;",
+  "marks": [
+   "[name=email]",
+   "[name=password]",
+   "[name=require_password_change]",
+   "[name=require_mfa]",
+   "[name=role]",
+   "button|Create user"
+  ]
+ },
+ "admin-teams": {
+  "path": "#/admin?tab=teams",
+  "h": 520,
+  "marks": [
+   "button|New team",
+   "th|Responsibles",
+   "th|Email",
+   "td button|Edit"
+  ]
+ },
+ "admin-teams-edit": {
+  "path": "#/admin?tab=teams",
+  "h": 1010,
+  "js": "const s=(n,v)=>{const e=(document.querySelector('.modal')||document).querySelector('[name=\"'+n+'\"]');if(e.type==='checkbox'||e.type==='radio')e.checked=v;else e.value=v};const w=ms=>new Promise(r=>setTimeout(r,ms));[...document.querySelectorAll('tr')].find(r=>r.textContent.includes('Help Desk')).querySelector('[data-team]').click();await w(700);",
+  "marks": [
+   "textarea[name=emails]",
+   "[data-lead]",
+   "[data-memails]",
+   "[data-mdel]",
+   "#tm-new",
+   "button|Save"
+  ]
+ },
+ "admin-roles": {
+  "path": "#/admin?tab=roles",
+  "h": 880,
+  "marks": [
+   "th|Role",
+   "th|Slug",
+   "th|Built-in",
+   "h2|Permission catalogue"
+  ]
+ },
+ "admin-roles-info": {
+  "path": "#/admin?tab=roles",
+  "h": 860,
+  "js": "const y=document.createElement('style');y.textContent='#sidebar,.topbar,.app-foot,.cfg-nav{display:none!important}.shell,.cfg{display:block!important}';document.head.append(y);await new Promise(r=>setTimeout(r,300));const b=[...document.querySelectorAll('td')].find(t=>t.textContent.startsWith('Asset Owner')).querySelector('.page-help-btn');b.focus();b.click();b.dispatchEvent(new MouseEvent('mouseover',{bubbles:true}));",
+  "marks": [
+   "dt|Can",
+   "dt|Cannot"
+  ]
+ },
+ "admin-departments": {
+  "path": "#/admin?tab=departments",
+  "h": 420,
+  "marks": [
+   "button|New department",
+   "th|Name"
+  ]
+ },
+ "admin-apikeys": {
+  "path": "#/admin?tab=apikeys",
+  "h": 480,
+  "marks": [
+   "button|Create API key",
+   "th|Prefix",
+   "th|Last used",
+   "th|Expires",
+   "td button|Revoke"
+  ]
+ },
+ "admin-passwords": {
+  "path": "#/admin?tab=passwords",
+  "h": 885,
+  "marks": [
+   "button|Require two-factor",
+   "[name=totp]",
+   "button|Save methods",
+   "h2|What people are asked"
+  ]
+ },
+ "admin-passwords-rules": {
+  "path": "#/admin?tab=passwords",
+  "h": 1100,
+  "js": "document.querySelector('#view').style.zoom='.74';for(const q of [\"#mfa-policy-card\", \"#pp-body > .card:not(form)\"])document.querySelectorAll('#view '+q).forEach(e=>e.style.display='none');",
+  "marks": [
+   "[name=min_length]",
+   "[name=forbid_personal]",
+   "[name=history]",
+   "[name=max_age_days]",
+   "[name=self_service_reset]",
+   "button|Save the policy"
+  ]
+ },
+ "admin-directory": {
+  "path": "#/admin?tab=directory",
+  "h": 1052,
+  "js": "const s=(n,v)=>{const e=(document.querySelector('.modal')||document).querySelector('[name=\"'+n+'\"]');if(e.type==='checkbox'||e.type==='radio')e.checked=v;else e.value=v};const w=ms=>new Promise(r=>setTimeout(r,ms));s('host','dc-01.example.com');s('bind_dn','CN=veyrs,OU=Service Accounts,DC=example,DC=com');s('bind_password','example-password');s('base_dn','DC=example,DC=com');for(const q of [\".explainer\", \"details.explainer\"])document.querySelectorAll('#view '+q).forEach(e=>e.style.display='none');",
+  "marks": [
+   "[name=host]",
+   "[name=use_ssl]",
+   "[name=bind_dn]",
+   "[name=bind_password]",
+   "[name=base_dn]"
+  ]
+ },
+ "admin-directory-groups": {
+  "path": "#/admin?tab=directory",
+  "h": 900,
+  "js": "const s=(n,v)=>{const e=(document.querySelector('.modal')||document).querySelector('[name=\"'+n+'\"]');if(e.type==='checkbox'||e.type==='radio')e.checked=v;else e.value=v};const w=ms=>new Promise(r=>setTimeout(r,ms));s('group_role_map','IT Security = security-engineer\\nServer Admins = team-lead\\nAudit = auditor');s('default_role_slugs','read-only');for(const q of [\".explainer\", \".formsec:nth-of-type(-n+3)\"])document.querySelectorAll('#view '+q).forEach(e=>e.style.display='none');document.querySelector('#ldap-form').previousElementSibling.style.display='none';",
+  "marks": [
+   "[name=group_role_map]",
+   "[name=sync_roles_on_login]",
+   "[name=jit_provisioning]",
+   "button|Save",
+   "button|Test connection",
+   "button|Turn it on and save"
+  ]
+ },
+ "admin-radius": {
+  "path": "#/admin?tab=radius",
+  "h": 1080,
+  "js": "const s=(n,v)=>{const e=(document.querySelector('.modal')||document).querySelector('[name=\"'+n+'\"]');if(e.type==='checkbox'||e.type==='radio')e.checked=v;else e.value=v};const w=ms=>new Promise(r=>setTimeout(r,ms));s('servers','radius-01.example.com\\nradius-02.example.com:1812');s('secret','example-shared-secret');s('timeout_seconds','60');document.querySelectorAll('#rad-form textarea').forEach(t=>t.style.minHeight=t.style.height='58px');",
+  "marks": [
+   "[name=servers]",
+   "[name=secret]",
+   "[name=timeout_seconds]",
+   "[name=role_attribute]",
+   "button|Save and turn on",
+   "h2|Test with a test account"
+  ]
+ },
+ "admin-sso": {
+  "path": "#/admin?tab=sso",
+  "h": 940,
+  "js": "const s=(n,v)=>{const e=(document.querySelector('.modal')||document).querySelector('[name=\"'+n+'\"]');if(e.type==='checkbox'||e.type==='radio')e.checked=v;else e.value=v};const w=ms=>new Promise(r=>setTimeout(r,ms));s('issuer','https://login.example.com/application/o/veyrs/');s('client_id','veyrs-console');s('client_secret','example-client-secret');s('redirect_uri','https://veyrs.example.com/api/v1/auth/oidc/callback');s('group_role_map','IT Security=security-engineer\\nAudit=auditor');",
+  "marks": [
+   "[name=issuer]",
+   "[name=client_id]",
+   "[name=redirect_uri]",
+   "[name=group_role_map]",
+   "button|Save and turn on",
+   "button|Check the provider"
+  ]
+ },
+ "admin-org": {
+  "path": "#/admin?tab=org",
+  "h": 720,
+  "marks": [
+   "[name=name]",
+   "[name=default_locale]",
+   "button|Save",
+   "[name=slug]",
+   "button|Change slug"
+  ]
+ },
+ "admin-organizations": {
+  "path": "#/admin?tab=organizations",
+  "h": 460,
+  "marks": [
+   "button|Create organization",
+   "td a|Example Logistics",
+   "th|State"
+  ]
+ },
+ "admin-organizations-one": {
+  "path": "#/admin?tab=organizations",
+  "h": 1062,
+  "js": "[...document.querySelectorAll('td a')].find(a=>a.textContent.includes('Logistics')).click();await new Promise(r=>setTimeout(r,900));",
+  "marks": [
+   "#org-state",
+   "#org-add",
+   "td button|Edit",
+   "#org-shared"
+  ]
+ },
+ "admin-organizations-new": {
+  "path": "#/admin?tab=organizations",
+  "h": 1200,
+  "js": "const s=(n,v)=>{const e=(document.querySelector('.modal')||document).querySelector('[name=\"'+n+'\"]');if(e.type==='checkbox'||e.type==='radio')e.checked=v;else e.value=v};const w=ms=>new Promise(r=>setTimeout(r,ms));document.querySelector('#add').click();await w(700);s('name','Example Services');s('slug','example-services');",
+  "marks": [
+   "[name=name]",
+   "[name=slug]",
+   "[name=kind]",
+   "[name=user_id]",
+   "h3|Settings it takes",
+   "button|Create organization"
+  ]
+ },
+ "admin-secrets": {
+  "path": "#/admin?tab=secrets",
+  "h": 1012,
+  "marks": [
+   "h2|Stored credentials",
+   "dt|Still on this host",
+   "dt|Next step",
+   "h2|by where they are"
+  ]
+ },
+ "admin-software": {
+  "path": "#/admin?tab=software",
+  "h": 806,
+  "js": "const t=document.createTreeWalker(document.querySelector('#view'),4);const m=[[\"manual-demo-pg\", \"db-01.example.com\"], [\"manual-demo-redis\", \"app-01.example.com\"], [\"1854740e31ed\", \"app-01.example.com\"], [\"Git checkout (git deploy)\", \"Native (install.sh)\"]];while(t.nextNode()){for(const [a,b] of m)if(t.currentNode.data.includes(a))t.currentNode.data=t.currentNode.data.replaceAll(a,b)};document.querySelectorAll('#view tr').forEach(r=>/^(nginx|PostgreSQL client|OpenSSH|curl)/.test(r.textContent.trim())&&r.remove());",
+  "marks": [
+   "dt|Node",
+   "#inv-refresh",
+   "th|Running",
+   "th|State"
+  ]
+ },
+ "admin-network": {
+  "path": "#/admin?tab=network",
+  "h": 893,
+  "js": "const t=document.createTreeWalker(document.querySelector('#view'),4);const m=[[\"manual-demo-pg\", \"db-01.example.com\"], [\"manual-demo-redis\", \"app-01.example.com\"]];while(t.nextNode()){for(const [a,b] of m)if(t.currentNode.data.includes(a))t.currentNode.data=t.currentNode.data.replaceAll(a,b)}",
+  "marks": [
+   "pre",
+   "button|Refresh all feeds now",
+   "#intel-refresh th|Last success"
+  ]
+ },
+ "admin-network-list": {
+  "path": "#/admin?tab=network",
+  "h": 885,
+  "rows": 4,
+  "js": "const t=document.createTreeWalker(document.querySelector('#view'),4);const m=[[\"manual-demo-pg\", \"db-01.example.com\"], [\"manual-demo-redis\", \"app-01.example.com\"]];while(t.nextNode()){for(const [a,b] of m)if(t.currentNode.data.includes(a))t.currentNode.data=t.currentNode.data.replaceAll(a,b)};for(const q of [\"#intel-refresh\"])document.querySelectorAll('#view '+q).forEach(e=>e.style.display='none');for(const c of document.querySelectorAll('#view .card'))if([\"Network access\"].some(t=>(c.querySelector('h2')?.textContent||'').includes(t)))c.style.display='none';",
+  "marks": [
+   "th|Destination",
+   "th|What for",
+   "th|Need",
+   "th|Setting",
+   "th|Without it"
+  ]
+ },
+ "admin-proxy": {
+  "path": "#/admin?tab=proxy",
+  "h": 1060,
+  "js": "const s=(n,v)=>{const e=(document.querySelector('.modal')||document).querySelector('[name=\"'+n+'\"]');if(e.type==='checkbox'||e.type==='radio')e.checked=v;else e.value=v};const w=ms=>new Promise(r=>setTimeout(r,ms));s('enabled',true);const f=document.querySelector('#px-form');f.url.value='http://proxy.example.com:8080';f.bypass.value='intranet.example.com\\n192.0.2.0/24';",
+  "marks": [
+   "[name=enabled]",
+   "[name=url]",
+   "[name=bypass]",
+   "[name=bypass_private]",
+   "#px-test-form"
+  ]
+ },
+ "admin-truststore": {
+  "path": "#/admin?tab=truststore",
+  "h": 680,
+  "marks": [
+   ".pill|trusted",
+   "th|Expires",
+   "td button|View",
+   "h2|Import a CA"
+  ]
+ },
+ "admin-truststore-import": {
+  "path": "#/admin?tab=truststore",
+  "h": 900,
+  "js": "for(const c of document.querySelectorAll('#view .card'))if([\"Status\", \"Certificate authorities\"].some(t=>(c.querySelector('h2')?.textContent||'').includes(t)))c.style.display='none';",
+  "marks": [
+   "[name=file]",
+   "[name=pem]",
+   "[name=name]",
+   "button|Import",
+   "h2|Test a server"
+  ]
+ },
+ "admin-webcert": {
+  "path": "#/admin?tab=webcert",
+  "h": 690,
+  "js": "const s=(n,v)=>{const e=(document.querySelector('.modal')||document).querySelector('[name=\"'+n+'\"]');if(e.type==='checkbox'||e.type==='radio')e.checked=v;else e.value=v};const w=ms=>new Promise(r=>setTimeout(r,ms));s('common_name','veyrs.example.com');",
+  "marks": [
+   ".pill|Serving",
+   "dt|Valid until",
+   "#wt-uninstall",
+   "[data-path=csr]",
+   "[data-path=import]"
+  ]
+ },
+ "admin-webcert-request": {
+  "path": "#/admin?tab=webcert",
+  "h": 1056,
+  "js": "const s=(n,v)=>{const e=(document.querySelector('.modal')||document).querySelector('[name=\"'+n+'\"]');if(e.type==='checkbox'||e.type==='radio')e.checked=v;else e.value=v};const w=ms=>new Promise(r=>setTimeout(r,ms));s('common_name','veyrs.example.com');s('extra_names','security.example.com');document.querySelector('#view').style.zoom='.86';for(const c of document.querySelectorAll('#view .card'))if([\"Current certificate\"].some(t=>(c.querySelector('h2')?.textContent||'').includes(t)))c.style.display='none';for(const n of ['organization','organizational_unit','locality','state','country']){const e=document.querySelector('#wt-req [name='+n+']');e.previousElementSibling.style.display=e.style.display='none'}document.querySelectorAll('#wt-req textarea,#wt-attach textarea').forEach(t=>t.style.minHeight=t.style.height='58px');",
+  "marks": [
+   "[name=common_name]",
+   "[name=extra_names]",
+   "button|Generate key",
+   "button|Download CSR",
+   "#wt-attach [name=file]"
+  ]
+ },
+ "admin-webcert-nodes": {
+  "path": "#/admin?tab=webcert",
+  "h": 722,
+  "js": "const s=(n,v)=>{const e=(document.querySelector('.modal')||document).querySelector('[name=\"'+n+'\"]');if(e.type==='checkbox'||e.type==='radio')e.checked=v;else e.value=v};const w=ms=>new Promise(r=>setTimeout(r,ms));s('common_name','veyrs.example.com');for(const c of document.querySelectorAll('#view .card'))if([\"Current certificate\", \"Get a certificate\"].some(t=>(c.querySelector('h2')?.textContent||'').includes(t)))c.style.display='none';",
+  "marks": [
+   "h2|Ready to install",
+   "h2|App nodes",
+   "h2|Redirect HTTP",
+   "#wt-redirect"
+  ]
+ },
+ "admin-updates": {
+  "path": "#/admin?tab=org",
+  "h": 668,
+  "js": "const F=window.fetch,X={\"method\": \"both\", \"current\": \"0.126.0\", \"latest\": \"0.127.0\", \"published_at\": \"2026-12-28T11:25:37Z\", \"notes_url\": \"https://example.com/notes\", \"signed\": true, \"update_available\": true, \"update_available_any\": true, \"mode\": \"native\", \"can_apply\": true, \"reason\": \"release 0.127.0 can be applied by the root updater\", \"command\": null, \"pending\": [], \"local\": [], \"local_dir\": null, \"upload_dir\": \"/opt/veyrs/var/update-uploads\", \"check\": {\"checked\": true, \"disabled\": false, \"error\": null, \"checked_at\": \"2026-12-29T08:30:00+00:00\", \"cached\": false}, \"methods\": {\"method\": \"both\", \"label\": \"Both\", \"explicit\": true, \"updated_at\": \"2026-11-20T09:00:00Z\", \"updated_by\": \"alex.morgan@example.com\", \"choices\": [{\"value\": \"packages\", \"label\": \"Signed packages only\"}, {\"value\": \"git\", \"label\": \"Git repository only\"}, {\"value\": \"both\", \"label\": \"Both\"}]}, \"git\": {\"configured\": false, \"url\": null, \"signed_tags_required\": true, \"versions\": [], \"latest\": null, \"checked\": false, \"error\": \"no repository is configured: set it below, or VEYRS_UPDATE_GIT_URL in .env\", \"cached\": false, \"update_available\": false, \"can_apply\": false, \"reason\": \"no repository is configured: set it below, or VEYRS_UPDATE_GIT_URL in .env\"}, \"git_source\": {\"url\": null, \"locked\": false, \"has_token\": false}, \"history\": [{\"ok\": true, \"state\": \"succeeded\", \"from_version\": \"0.125.0\", \"target_version\": \"0.126.0\", \"started_at\": \"2026-12-15T19:02:00Z\", \"requested_by\": \"alex.morgan@example.com\", \"steps\": []}]};window.fetch=(u,o)=>String(u.url||u).includes('/admin/updates')?Promise.resolve(new Response(JSON.stringify(X),{status:200,headers:{'Content-Type':'application/json'}})):F(u,o);location.hash='#/admin?tab=updates';await new Promise(r=>setTimeout(r,900));",
+  "marks": [
+   "[data-method=packages]",
+   ".pill|Update available",
+   "dt|Can be applied here",
+   "#upd-refresh",
+   "#upd-apply"
+  ]
+ },
+ "admin-updates-local": {
+  "path": "#/admin?tab=org",
+  "h": 660,
+  "js": "const F=window.fetch,X={\"method\": \"both\", \"current\": \"0.126.0\", \"latest\": \"0.127.0\", \"published_at\": \"2026-12-28T11:25:37Z\", \"notes_url\": \"https://example.com/notes\", \"signed\": true, \"update_available\": true, \"update_available_any\": true, \"mode\": \"native\", \"can_apply\": true, \"reason\": \"release 0.127.0 can be applied by the root updater\", \"command\": null, \"pending\": [], \"local\": [], \"local_dir\": null, \"upload_dir\": \"/opt/veyrs/var/update-uploads\", \"check\": {\"checked\": true, \"disabled\": false, \"error\": null, \"checked_at\": \"2026-12-29T08:30:00+00:00\", \"cached\": false}, \"methods\": {\"method\": \"both\", \"label\": \"Both\", \"explicit\": true, \"updated_at\": \"2026-11-20T09:00:00Z\", \"updated_by\": \"alex.morgan@example.com\", \"choices\": [{\"value\": \"packages\", \"label\": \"Signed packages only\"}, {\"value\": \"git\", \"label\": \"Git repository only\"}, {\"value\": \"both\", \"label\": \"Both\"}]}, \"git\": {\"configured\": false, \"url\": null, \"signed_tags_required\": true, \"versions\": [], \"latest\": null, \"checked\": false, \"error\": \"no repository is configured: set it below, or VEYRS_UPDATE_GIT_URL in .env\", \"cached\": false, \"update_available\": false, \"can_apply\": false, \"reason\": \"no repository is configured: set it below, or VEYRS_UPDATE_GIT_URL in .env\"}, \"git_source\": {\"url\": null, \"locked\": false, \"has_token\": false}, \"history\": [{\"ok\": true, \"state\": \"succeeded\", \"from_version\": \"0.125.0\", \"target_version\": \"0.126.0\", \"started_at\": \"2026-12-15T19:02:00Z\", \"requested_by\": \"alex.morgan@example.com\", \"steps\": []}]};window.fetch=(u,o)=>String(u.url||u).includes('/admin/updates')?Promise.resolve(new Response(JSON.stringify(X),{status:200,headers:{'Content-Type':'application/json'}})):F(u,o);location.hash='#/admin?tab=updates';await new Promise(r=>setTimeout(r,900));for(const c of document.querySelectorAll('#view .card'))if([\"Update method\", \"An update is available\", \"Recent updates\", \"From the git repository\"].some(t=>(c.querySelector('h2')?.textContent||'').includes(t)))c.style.display='none';",
+  "marks": [
+   "dt|Local update directory",
+   "#upd-files",
+   "#upd-upload"
+  ]
+ }
+}
